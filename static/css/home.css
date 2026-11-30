@@ -14,7 +14,7 @@ body {
 .navbar {
     background-color: #102350;
     border-bottom-left-radius: 15px;
-    border-top-right-radius: 15px;
+    border-top-right-radius: 1px;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;

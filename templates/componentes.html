@@ -4,8 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Componentes</title>
+    <link rel="stylesheet" href="../static/css/componentes.css">
 </head>
 <body>
-    <h1>Hello World! XD</h1>
+    <div class="barras">
+        <nav class="navbar">
+                <img src="../static/img/logo-inv-branco.png" alt="Logo do Inventário 68" class="logo_inv68">
+
+                
+                <ul class="links-nav">
+                    <li><a href="./componentes.html">Componentes</a></li>
+                    <li><a href="#">Projetos</a></li>
+                    <li><a href="#">+ Criar</a></li>
+                    <!--<li><img src="#" alt="criar projeto"></li>-->
+                </ul>
+                
+                <a href="#">
+                    <img src="../static/img/usuario_botao.png" alt="Botão de usuário" class="usuario-botao">
+                </a>
+            </nav>
+        <div class="sideBar">
+            <aside>
+                <search>
+                    <form action="/buscar" method="get">
+                        <label for="campo-busca">Pesquisar</label>
+                        <input type="search" id="campo-busca" name="q" placeholder="Digite o nome do componente">
+                        <button type="submit">Ir</button>
+                    </form>
+                </search>
+
+                <section class="detalhes">
+                    <h3>Sobre esse componente</h3>
+                    <p>Descrição foda bla bla xd</p>
+                </section>
+            </aside>
+        </div>
+    </div>>
 </body>
 </html>
