@@ -10,11 +10,12 @@ class ProjetoSerializer(serializers.ModelSerializer):
         model = Projeto
 
         fields = [
-            "usuario",
+            "id",
             "nome",
             "imagem",
             "descricao",
             "ativo"
+            "criado_em"
         ]
 
-        read_only_fields = ["criado_em"]
+        read_only_fields = ["id", "ativo", "criado_em"]

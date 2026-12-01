@@ -23,7 +23,7 @@ urlpatterns = [
     path("", home, name="home"),
     path("usuarios/", include("apps.usuarios.urls")),
     path("projetos/", include("apps.projetos.urls")),
-    #path("itens/", include("apps.itens.urls")),
+    path("itens/", include("apps.itens.urls")),
 
     #caminho dos endpoints da API
     path("api/usuarios/", include("apps.usuarios.api_urls")),

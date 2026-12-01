@@ -6,16 +6,13 @@ class Item(models.Model):
     imagem = models.ImageField(upload_to="projetos/", blank=True, null=True)
     descricao = models.TextField(max_length=200, blank=False, null=False)
     quantidade_total = models.PositiveSmallIntegerField(default=0)
-    
-    @property
-    def quantidade_em_uso(self):
-        soma = 0
-        for objeto in self.projetoitem_set.all():
-            soma += objeto.quantidade
 
     @property
     def quantidade_disponivel(self):
-        return self.quantidade_total - self.quantidade_em_uso
+        quantidade_em_uso = 0
+        for objeto in self.projetoitem_set.all():
+            quantidade_em_uso += objeto.quantidade
+        return self.quantidade_total - quantidade_em_uso
     
     def __str__(self):
         return f"{self.nome}"
