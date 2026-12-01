@@ -20,8 +20,8 @@ Qualquer usuário não logado deve ser redirecionado para essa página ao tentar
             <div class="login-quadrado"> <br>
                 <h2>Login</h2>
 
-                <form action="POST" action="{% url 'login' %}">
-                    <!--{% csrf_token %}-->
+                <form method="POST" action="{% url 'login' %}">
+                    {% csrf_token %}
                     <div class="user-senha">
                         <i class="fa-solid fa-envelope icone-email"></i>
                         <br>
@@ -41,8 +41,7 @@ Qualquer usuário não logado deve ser redirecionado para essa página ao tentar
                     <button class="login-btn" type="submit">Entrar</button>
 
                     <div>
-                        <p>Não possui uma conta? <a class="link-registrar-logar" href="../templates/criar_conta.html">Registre-se</a></p>
-                        <!--href="{% url 'criar_conta' %}"-->
+                        <p>Não possui uma conta? <a class="link-registrar-logar" href="{% url 'criar_conta' %}">Registre-se</a></p>
                     </div>
                     
                 </form>
