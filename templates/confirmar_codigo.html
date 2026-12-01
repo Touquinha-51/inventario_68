@@ -15,24 +15,25 @@
             <div class="login-quadrado"> <br>
                 <h2>Insira o código de confirmação</h2>
                 <p class="texto-cod-conf">O código de confirmação foi enviado para</p>
-                <p class="email-verif">*@ - email*</p><br>
+                <p class="email-verif" id="email-verificacao"></p><br>
+
                 <form method="POST" action="{% url 'confirmar_codigo' %}">
                     {% csrf_token %}
                     <div class="cod-conf-num">
-                        <input type="text" class="escrever-cod-conf" name="codigo" maxlength="6" required>
+                        <input type="text" class="escrever-cod-conf" maxlength="6" pattern="\d{6}" required>
                     </div>
-
-                    <button class="login-btn" type="submit">Confirmar código</button>
                 </form>
-            </div>
-            <div>
+
+                <button class="confirmar-cod-btn" type="submit">Confirmar código</button>
+
                 <form method="POST" action="{% url 'reenviar_codigo' %}">
                     {% csrf_token %}
-                    <input type="submit" class="reenviar-cod">Reenviar código</input>
+                    <p class="reenviar-cod">Reenviar código</p>
                 </form>
+
             </div>
 
         </div>
-
+        <script src="../static/js/cod-conf.js"></script>
     </body>
 </html>
