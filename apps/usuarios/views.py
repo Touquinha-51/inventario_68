@@ -71,9 +71,11 @@ def funcao_login(request):
 
 # view de logout
 def funcao_logout(request):
-    # encerra a sessão
-    logout(request)
-    return redirect("login")
+    if request.method == "POST":
+        logout(request)
+        return redirect("home")
+
+    return redirect("perfil")
 
 def criar_conta(request):
     if request.method == "POST":
@@ -212,7 +214,14 @@ def reenviar_codigo(request):
 
 @login_required
 def perfil(request):
-    return render(request, "perfil.html")
+    form_nome = UsuarioMudarNomeForm(instance=request.user)
+    form_senha = PasswordChangeForm(instance=request.user)
+    form_email = UsuarioMudarEmailForm(instance=request.user)
+    return render(request, "perfil.html", {
+        "form_nome": form_nome,
+        "form_email": form_email,
+        "form_senha": form_senha,
+    })
 
 @login_required
 def mudar_nome(request):
@@ -221,10 +230,7 @@ def mudar_nome(request):
         if form.is_valid():
             form.save()
             messages.success(request, "nome alterado")
-            return redirect("home")
-    else:
-        form = UsuarioMudarNomeForm(instance=request.user)
-    return render(request, "mudar_nome.html", {"form": form})
+    return redirect("perfil")
 
 @login_required
 def mudar_senha(request):
@@ -233,10 +239,7 @@ def mudar_senha(request):
         if form.is_valid():
             form.save()
             messages.success(request, "senha alterada")
-            return redirect("home")
-    else:
-        form = PasswordChangeForm(instance=request.user)
-    return render(request, "mudar_senha.html", {"form": form})
+    return redirect("perfil")
 
 @login_required
 def mudar_email(request):
@@ -257,11 +260,7 @@ def mudar_email(request):
                 recipient_list=[novo_email]
             )
 
-            return redirect("confirmar_novo_email")
-            
-    else:
-        form = UsuarioMudarEmailForm(instance=request.user)
-    return render(request, "mudar_email.html", {"form": form})
+    return redirect("confirmar_novo_email")
 
 @login_required
 def confirmar_novo_email(request):
@@ -314,7 +313,7 @@ def confirmar_novo_email(request):
                         messages.success(request, "Código confirmado, email alterado com sucesso.")
                         print(request._messages._queued_messages[-1])
 
-                        return redirect("home")
+                        return redirect("perfil")
 
                 else:
                     messages.error(request, "código incorreto")
