@@ -26,54 +26,61 @@
         <div class="sideBar">
             <aside>
                 <search>
-                    <form action="/buscar" method="get">
+                    <form id="form-busca">
                         <label for="campo-busca">Pesquisar</label>
-                        <input type="search" id="campo-busca" name="q" placeholder="Digite o nome do componente">
+                        <input type="search" id="campo-busca" placeholder="Digite o nome do componente">
                         <button type="submit">Ir</button>
                     </form>
                 </search>
 
                 <section class="detalhes">
-                    <h3>Sobre esse componente</h3>
-                    <p>Descrição foda bla bla xd</p>
+                    <h3 id="titulo_detalhe">Sobre esse componente</h3>
+                    <p id="texto-detalhe"></p>
                 </section>
             </aside>
         </div>
     </div>
 
     <main class="area-componentes">
-        <h2>Componentes</h2>
+    <h2>Componentes</h2>
 
-    <div class="grade-cards">
-    <!-- Card 1 -->
-        <article class="card-componente">
-                <div class="card-topo">
+        <div class="grade-cards">
+        <article 
+        class="card-componente" 
+            id="comp-arduino"
+            data-nome="Arduino Uno R3" 
+            data-descricao="Placa de microcomputador ATMega328, com seis entradas analógicas e 13 entrada/saídas digitais.">
+            <div class="card-topo">
                 <span class="categoria">Microcontrolador</span>
                 <span class="gaveta">Gaveta A1</span>
-                </div>
-            <h3>Arduino Uno R3</h3>
-            <p class="codigo">ATmega328P • USB-B</p>
-        <div class="card-rodape">
-            <span class="quantidade">12 unidades</span>
-            <span class="status disponivel">Disponível</span>
-        </div>
+            </div>
+        <h3>Arduino Uno R3</h3>
+        <p class="codigo">ATmega328P</p>
+            <div class="card-rodape">
+                <span class="quantidade">12 unidades</span>
+                <span class="status disponivel">Disponível</span>
+            </div>
         </article>
 
-    <!-- Card 2 -->
-        <article class="card-componente">
+        <article 
+        class="card-componente" 
+            id="comp-arduino"
+            data-nome="Resistor" 
+            data-descricao="Limita o fluxo de eletricidade no circuito, reduzindo a voltagem.">
             <div class="card-topo">
-                <span class="categoria">Sensor</span>
-                <span class="gaveta">Gaveta B3</span>
+                <span class="categoria">Geral</span>
+                <span class="gaveta">Gaveta A1</span>
             </div>
-        <h3>Ultrassônico HC-SR04</h3>
-        <p class="codigo">5V • 2cm a 400cm</p>
+        <h3>Resistor</h3>
+        <p class="codigo"></p>
             <div class="card-rodape">
-                <span class="quantidade">2 unidades</span>
-                <span class="status baixo">Baixo estoque</span>
+                <span class="quantidade">40 unidades</span>
+                <span class="status disponivel">Disponível</span>
             </div>
         </article>
-    </div>
+        </div>
     </main>
 
+    <script src="../static/js/detalhes.js"></script>
 </body>
 </html>

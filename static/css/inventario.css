@@ -218,3 +218,9 @@ body{
   background-color: rgba(245, 158, 11, 0.15);
   color: #fbbf24;
 }
+
+.card-componente.destaque {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+  background-color: #2b3a52;
+}
