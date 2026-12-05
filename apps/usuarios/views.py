@@ -125,7 +125,7 @@ def confirmar_codigo(request):
                 messages.error(request, "Não existe um código válido.")
 
             # Verifica se o código expirou
-            elif (timezone.now() >= usuario.codigo_expira_em):
+            elif (not usuario.codigo_expira_em or timezone.now() >= usuario.codigo_expira_em):
                 usuario.codigo_confirmacao = None
                 usuario.codigo_expira_em = None
                 usuario.save()

@@ -20,7 +20,7 @@
                 <form method="POST" action="{% url 'confirmar_codigo' %}">
                     {% csrf_token %}
                     <div class="cod-conf-num">
-                        <input type="text" name="Codigo" class="escrever-cod-conf" maxlength="6" pattern="\d{6}" required>
+                        <input type="text" name="codigo" class="escrever-cod-conf" maxlength="6" pattern="\d{6}" required>
                     </div>
                     <button class="confirmar-cod-btn" type="submit">Confirmar código</button>
                 </form>
