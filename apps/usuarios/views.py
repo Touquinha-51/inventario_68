@@ -145,6 +145,7 @@ def confirmar_codigo(request):
                 if usuario.codigo_confirmacao == codigo:
                     if Usuario.objects.filter(email=email).exclude(pk=usuario.pk).exists():
                         messages.error(request, "Este email já está cadastrado.")
+                        print(request._messages._queued_messages[-1])
                     else:
                         usuario.verificado = True
                         usuario.codigo_confirmacao = None

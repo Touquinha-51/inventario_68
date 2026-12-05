@@ -14,7 +14,7 @@ class ProjetoSerializer(serializers.ModelSerializer):
             "nome",
             "imagem",
             "descricao",
-            "ativo"
+            "ativo",
             "criado_em"
         ]
 

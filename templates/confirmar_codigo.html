@@ -20,19 +20,16 @@
                 <form method="POST" action="{% url 'confirmar_codigo' %}">
                     {% csrf_token %}
                     <div class="cod-conf-num">
-                        <input type="text" class="escrever-cod-conf" maxlength="6" pattern="\d{6}" required>
+                        <input type="text" name="Codigo" class="escrever-cod-conf" maxlength="6" pattern="\d{6}" required>
                     </div>
+                    <button class="confirmar-cod-btn" type="submit">Confirmar código</button>
                 </form>
-
-                <button class="confirmar-cod-btn" type="submit">Confirmar código</button>
 
                 <form method="POST" action="{% url 'reenviar_codigo' %}">
                     {% csrf_token %}
-                    <p class="reenviar-cod">Reenviar código</p>
+                    <button class="reenviar-cod">Reenviar código</button>
                 </form>
-
             </div>
-
         </div>
         <script src="../static/js/cod-conf.js"></script>
     </body>

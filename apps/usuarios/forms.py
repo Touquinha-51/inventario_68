@@ -33,7 +33,7 @@ class RegistroForm(UserCreationForm):
 # form simples para receber o codigo
 class CodigoForm(forms.Form):
 
-    codigo = forms.CharField(label="Codigo")
+    codigo = forms.CharField(label="Codigo", min_length=6, max_length=6)
 
 # form simples para login
 class LoginForm(forms.Form):
