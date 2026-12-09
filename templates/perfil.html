@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Usuário</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/perfil.css">
+    <link rel="icon" href="../static/img/favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="./home.html">
+            <img src="../static/img/logo-inv-branco.png" alt="Logo do Inventário 68" class="logo_inv68">
+        </a>
+
+        <ul class="links-nav">
+            <li><a href="./inventario.html">Componentes</a></li>
+            <li><a href="./projetos.html">Projetos</a></li>
+            <li><a href=".//criar_projeto.html">+ Criar</a></li>
+            <!--<li><img src="#" alt="criar projeto"></li>-->
+        </ul>
+
+        <a href="./perfil.html">
+            <img src="../static/img/usuario_botao.png" alt="Botão de usuário" class="usuario-botao">
+        </a>
+    </nav>
+
+    <main class="container-perfil">
+        <div class="cabecalho-perfil">
+            <h2>Configurações da Conta</h2>
+            <p>Gerencie sua foto, informações pessoais, credenciais e sessão no laboratório.</p>
+        </div>
+
+        <!-- Aviso visual de confirmação ao salvar -->
+        <div id="mensagem-status" class="mensagem-status oculto"></div>
+
+        <div class="grade-formularios">
+
+            <!-- FORMULÁRIO 1: Mudar Foto de Perfil -->
+            <section class="card-form">
+                <h3>Foto de Perfil</h3>
+                <form class="form-perfil" data-sucesso="Foto de perfil atualizada com sucesso!"
+                    enctype="multipart/form-data">
+                    <div class="foto-perfil-area">
+                        <img id="preview-foto" src="../static/img/usuario_botao.png" alt="Foto atual do usuário"
+                            class="avatar-preview">
+                        <div class="campo-grupo" style="flex: 1; margin-bottom: 0;">
+                            <label for="nova-foto">Escolher nova imagem</label>
+                            <input type="file" id="nova-foto" name="foto" accept="image/*" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primario">Salvar Foto</button>
+                </form>
+            </section>
+
+            <!-- FORMULÁRIO 2: Mudar Nome -->
+            <section class="card-form">
+                <h3>Alterar Nome</h3>
+                <form class="form-perfil" data-sucesso="Nome atualizado com sucesso!">
+                    <div class="campo-grupo">
+                        <label for="novo-nome">Nome completo</label>
+                        <input type="text" id="novo-nome" name="nome" placeholder="Digite seu novo nome" required>
+                    </div>
+                    <button type="submit" class="btn-primario">Salvar Nome</button>
+                </form>
+            </section>
+
+            <!-- FORMULÁRIO 3: Mudar E-mail -->
+            <section class="card-form">
+                <h3>Alterar E-mail</h3>
+                <form class="form-perfil" data-sucesso="E-mail atualizado com sucesso!">
+                    <div class="campo-grupo">
+                        <label for="novo-email">Novo endereço de e-mail</label>
+                        <input type="email" id="novo-email" name="email" placeholder="exemplo@laboratorio.edu.br"
+                            required>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="senha-confirmacao-email">Senha atual (para confirmar)</label>
+                        <div class="input-senha-wrapper">
+                            <input type="password" id="senha-atual" name="senha_atual"
+                                placeholder="Digite sua senha atual" required>
+                            <i class="fa-solid fa-eye btn-revelar-senha" id="btn-senha-atual"
+                                onclick="mostrarSenha('senha-atual', 'btn-senha-atual')"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primario">Atualizar E-mail</button>
+                </form>
+            </section>
+
+            <!-- FORMULÁRIO 4: Mudar Senha -->
+            <section class="card-form">
+                <h3>Alterar Senha</h3>
+                <form class="form-perfil" id="form-mudar-senha" data-sucesso="Senha alterada com sucesso!">
+                    <div class="campo-grupo">
+                        <label for="senha-atual">Senha atual</label>
+                        <div class="input-senha-wrapper">
+                            <input type="password" id="senha-atual" name="senha_atual"
+                                placeholder="Digite sua senha atual" required>
+                            <i class="fa-solid fa-eye btn-revelar-senha" id="btn-senha-atual"
+                                onclick="mostrarSenha('senha-atual', 'btn-senha-atual')"></i>
+                        </div>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="nova-senha">Nova senha</label>
+                        <div class="input-senha-wrapper">
+                            <input type="password" id="nova-senha" name="nova_senha" placeholder="Mínimo 8 caracteres"
+                                minlength="8" required>
+                            <i class="fa-solid fa-eye btn-revelar-senha" id="btn-nova-senha"
+                                onclick="mostrarSenha('nova-senha', 'btn-nova-senha')"></i>
+                        </div>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="confirmar-senha">Confirmar nova senha</label>
+                        <div class="input-senha-wrapper">
+                            <input type="password" id="confirmar-senha" name="confirmar_senha"
+                                placeholder="Repita a nova senha" minlength="8" required>
+                            <i class="fa-solid fa-eye btn-revelar-senha" id="btn-confirmar-senha"
+                                onclick="mostrarSenha('confirmar-senha', 'btn-confirmar-senha')"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primario">Alterar Senha</button>
+                </form>
+            </section>
+
+            <!-- FORMULÁRIO 5: Logout (redireciona para a home de visitante) -->
+            <section class="card-form card-sessao">
+                <h3>Encerrar Sessão</h3>
+                <p class="texto-aviso">Ao sair, você voltará para a tela inicial de visitante e precisará fazer login
+                    novamente para editar o inventário.</p>
+                <!-- Troque "./index.html" pelo caminho exato da sua home de visitante se necessário -->
+                <form action="./home.html" method="GET">
+                    <button type="submit" class="btn-perigo">Sair da Conta (Logout)</button>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="../static/js/esconder-senha.js"></script>
+</body>
+
+</html>

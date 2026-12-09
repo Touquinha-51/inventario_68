@@ -1,86 +1,461 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Componentes</title>
     <link rel="stylesheet" href="../static/css/inventario.css">
+    <link rel="icon" href="../static/img/favicon.ico" type="image/x-icon">
 </head>
-<body>
-    <div class="barras">
-        <nav class="navbar">
-                <img src="../static/img/logo-inv-branco.png" alt="Logo do Inventário 68" class="logo_inv68">
 
-                
+<body>
+    <div class="pagina">
+        <div class="barras">
+            <nav class="navbar">
+                <a href="./home.html">
+                    <img src="../static/img/logo-inv-branco.png" alt="Logo do Inventário 68" class="logo_inv68">
+                </a>
+
+
                 <ul class="links-nav">
-                    <li><a href="./componentes.html">Componentes</a></li>
-                    <li><a href="#">Projetos</a></li>
-                    <li><a href="#">+ Criar</a></li>
+                    <li><a href="./inventario.html">Componentes</a></li>
+                    <li><a href="./projetos.html">Projetos</a></li>
+                    <li><a href="./criar_projeto.html">+ Criar</a></li>
                     <!--<li><img src="#" alt="criar projeto"></li>-->
                 </ul>
-                
-                <a href="#">
+
+                <a href="./perfil.html">
                     <img src="../static/img/usuario_botao.png" alt="Botão de usuário" class="usuario-botao">
                 </a>
             </nav>
-        <div class="sideBar">
-            <aside>
-                <search>
-                    <form id="form-busca">
-                        <label for="campo-busca">Pesquisar</label>
-                        <input type="search" id="campo-busca" placeholder="Digite o nome do componente">
-                        <button type="submit">Ir</button>
-                    </form>
-                </search>
+            <div class="sideBar">
+                <aside>
+                    <search class="busca-container">
+                        <form id="form-busca">
+                            <label for="campo-busca">Pesquisar</label>
+                            <div class="linha-input">
+                                <input type="search" id="campo-busca" placeholder="Digite o nome do componente"
+                                    autocomplete="off">
+                                <button type="submit">Ir</button>
+                            </div>
+                        </form>
 
-                <section class="detalhes">
-                    <h3 id="titulo_detalhe">Sobre esse componente</h3>
-                    <p id="texto-detalhe"></p>
-                </section>
-            </aside>
+                        <!-- Caixa suspensa de sugestões e histórico -->
+                        <ul id="lista-sugestoes" class="lista-sugestoes oculto"></ul>
+                    </search>
+
+                    <section class="detalhes">
+                        <h3 id="titulo-detalhe">Sobre esse componente</h3>
+                        <p id="texto-detalhe">Pesquise ou clique em um componente à esquerda para ver sua descrição.</p>
+                    </section>
+                </aside>
+            </div>
         </div>
+
+        <main class="area-componentes">
+            <h2>Componentes</h2>
+
+            <div class="grade-cards">
+                <article class="card-componente" id="comp-arduino" data-nome="Arduino Uno R3" data-gaveta="Gaveta A1"
+                    data-descricao="Placa de microcomputador ATMega328, com seis entradas analógicas e 13 entrada/saídas digitais. Lê os sensores, executa o programa gravado por USB e aciona os atuadores.">
+                    <div class="card-topo">
+                        <span class="categoria">Microcontrolador</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Arduino Uno R3</h3>
+                    <p class="codigo">ATmega328P</p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-resistor" data-nome="Resistor" data-gaveta="Gaveta A1"
+                    data-descricao="Limita a corrente e divide tensão. O valor vem das faixas coloridas (ou do código SMD) e é medido em ohms (Ω).">
+                    <div class="card-topo">
+                        <span class="categoria">Passivo</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Resistor</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-capacitor" data-nome="Capacitor" data-gaveta="Gaveta A1"
+                    data-disponivel="4" data-total="12"
+                    data-descricao="Armazena carga elétrica e devolve em descarga. Bloqueia corrente contínua e deixa passar a alternada, por isso serve para filtrar e acoplar sinais. Valor em farads (F), geralmente µF ou nF.">
+                    <div class="card-topo">
+                        <span class="categoria">Passivo</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Capacitor</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-capacitor_polarizado" data-nome="Capacitor Polarizado"
+                    data-gaveta="Gaveta A1" data-disponivel="4" data-total="12"
+                    data-descricao="Tem positivo e negativo definidos (geralmente eletrolítico). Guarda mais carga em menor tamanho, mas invertido pode estourar. A perna mais longa ou a faixa na lateral marca o negativo.">
+                    <div class="card-topo">
+                        <span class="categoria">Passivo</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Capacitor Polarizado</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-diodo" data-nome="Diodo" data-gaveta="Gaveta A1"
+                    data-disponivel="4" data-total="12"
+                    data-descricao=" Deixa a corrente passar só num sentido. Protege contra inversão de polaridade e retifica corrente alternada. A faixa no corpo indica o cátodo (lado negativo).">
+                    <div class="card-topo">
+                        <span class="categoria">Passivo</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Diodo</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-botao" data-nome="Botão" data-gaveta="Gaveta A1"
+                    data-disponivel="4" data-total="12"
+                    data-descricao="Chave mecânica de acionamento manual. Normalmente aberto (fecha ao apertar) ou fechado. Costuma precisar de resistor de pull-up ou pull-down para dar leitura limpa ao Arduino.">
+                    <div class="card-topo">
+                        <span class="categoria">Entrada</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Botão</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-fotorresistor" data-nome="Fotorresistor(LDR)"
+                    data-gaveta="Gaveta A1" data-disponivel="4" data-total="12"
+                    data-descricao="Resistência que cai quando a luz aumenta. Barato e simples, mas lento e pouco preciso. Precisa de divisor de tensão para virar leitura analógica.">
+                    <div class="card-topo">
+                        <span class="categoria">Entrada</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Fotorresistor(LDR)</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-sensorLuz" data-nome="Sensor de Luz ambiente"
+                    data-gaveta="Gaveta A1" data-disponivel="4" data-total="12"
+                    data-descricao="Versão integrada do LDR, como o BH1750 ou o TEMT6000. Já entrega leitura digital em lux, com resposta mais estável e linear.">
+                    <div class="card-topo">
+                        <span class="categoria">Entrada</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Sensor de luz ambiente</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-sensorUmidade" data-nome="Sensor de umidade"
+                    data-gaveta="Gaveta A1" data-disponivel="4" data-total="12"
+                    data-descricao=" Duas hastes que medem a condutividade da terra: mais água, mais corrente. Ótimo para rega automática, mas as hastes sofrem corrosão com o uso contínuo.">
+                    <div class="card-topo">
+                        <span class="categoria">Entrada</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Sensor de umidade</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-sensorTemp" data-nome="Sensor de temperatura"
+                    data-gaveta="Gaveta A1" data-disponivel="4" data-total="12"
+                    data-descricao="Converte temperatura em sinal elétrico. O LM35 dá tensão proporcional (°C), o DS18B20 já entrega leitura digital em barramento, e o DHT11/22 junta temperatura e umidade do ar.">
+                    <div class="card-topo">
+                        <span class="categoria">Entrada</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Sensor de temperatura</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-sensorGas" data-nome="Sensor de gás" data-gaveta="Gaveta A1"
+                    data-disponivel="4" data-total="12"
+                    data-descricao="Detecta concentração de gases como MQ-2 (fumaça e GLP), MQ-7 (monóxido) ou MQ-135 (qualidade do ar). Aquece um elemento interno e varia a resistência; serve para alarme, não para medição de precisão.">
+                    <div class="card-topo">
+                        <span class="categoria">Entrada</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Sensor de Gás</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-LED" data-nome="LED" data-gaveta="Gaveta A1"
+                    data-disponivel="4" data-total="12"
+                    data-descricao="Diodo emissor de luz, indicador barato e durável. Sempre com resistor em série, senão queima. A perna longa é o ânodo (positivo).">
+                    <div class="card-topo">
+                        <span class="categoria">Saída</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>LED</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-LEDRGB" data-nome="LED RGB" data-gaveta="Gaveta A1"
+                    data-disponivel="4" data-total="12"
+                    data-descricao="Três LEDs (vermelho, verde, azul) num só encapsulamento, misturando cores. Existe o de 4 pinos (um por cor, precisa de três resistores) e o endereçável WS2812, controlado por um único fio.">
+                    <div class="card-topo">
+                        <span class="categoria">Saída</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>LED RGB</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-protoboard" data-nome="Protoboard" data-gaveta="Gaveta A1"
+                    data-disponivel="4" data-total="12"
+                    data-descricao="Base com furos interligados por linhas internas, para montar circuitos sem solda. As linhas laterais são os barramentos de alimentação.">
+                    <div class="card-topo">
+                        <span class="categoria">Plataforma</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Protoboard</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-multimetro" data-nome="Multímetro" data-gaveta="Gaveta A1"
+                    data-disponivel="4" data-total="12"
+                    data-descricao="Mede tensão, corrente, resistência e continuidade; muitos testam diodos e capacitores.">
+                    <div class="card-topo">
+                        <span class="categoria">Instrumento</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Multímetro</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-fonte" data-nome="Fonte de energia" data-gaveta="Gaveta A1"
+                    data-disponivel="4" data-total="12"
+                    data-descricao="Fornece tensão contínua ajustável, com limite de corrente. Substitui pilhas e protege o circuito em caso de curto.">
+                    <div class="card-topo">
+                        <span class="categoria">Instrumento</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Fonte de energia</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-geradorFuncao" data-nome="Gerador de função"
+                    data-gaveta="Gaveta A1" data-disponivel="4" data-total="12"
+                    data-descricao="Gera sinais de teste: senoidal, quadrada, triangular, com frequência e amplitude ajustáveis. Serve para injetar sinal num circuito e ver como ele responde.">
+                    <div class="card-topo">
+                        <span class="categoria">Instrumento</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Gerador de função</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+
+                <article class="card-componente" id="comp-osciloscopio" data-nome="Osciloscópio" data-gaveta="Gaveta A1"
+                    data-disponivel="4" data-total="12"
+                    data-descricao="Mostra a forma de onda no tempo, com dois ou mais canais. É o instrumento que revela o que realmente acontece no circuito, e não só o valor médio que o multímetro mostra.">
+                    <div class="card-topo">
+                        <span class="categoria">Instrumento</span>
+                        <span class="gaveta">Gaveta A1</span>
+                    </div>
+                    <h3>Osciloscópio</h3>
+                    <p class="codigo"></p>
+                    <div class="card-rodape">
+                        <div class="estoque-controle">
+                            <span class="quantidade">
+                                <span class="qtd-disponivel">4</span>/<span class="qtd-total">12</span>
+                                <small>un.</small>
+                            </span>
+                            <!-- Botão visível apenas para o administrador -->
+                            <button type="button" class="btn-editar-card" title="Editar gaveta e quantidades">✎</button>
+                        </div>
+                        <span class="status disponivel">Disponível</span>
+                    </div>
+                </article>
+            </div>
+        </main>
     </div>
-
-    <main class="area-componentes">
-    <h2>Componentes</h2>
-
-        <div class="grade-cards">
-        <article 
-        class="card-componente" 
-            id="comp-arduino"
-            data-nome="Arduino Uno R3" 
-            data-descricao="Placa de microcomputador ATMega328, com seis entradas analógicas e 13 entrada/saídas digitais.">
-            <div class="card-topo">
-                <span class="categoria">Microcontrolador</span>
-                <span class="gaveta">Gaveta A1</span>
-            </div>
-        <h3>Arduino Uno R3</h3>
-        <p class="codigo">ATmega328P</p>
-            <div class="card-rodape">
-                <span class="quantidade">12 unidades</span>
-                <span class="status disponivel">Disponível</span>
-            </div>
-        </article>
-
-        <article 
-        class="card-componente" 
-            id="comp-arduino"
-            data-nome="Resistor" 
-            data-descricao="Limita o fluxo de eletricidade no circuito, reduzindo a voltagem.">
-            <div class="card-topo">
-                <span class="categoria">Geral</span>
-                <span class="gaveta">Gaveta A1</span>
-            </div>
-        <h3>Resistor</h3>
-        <p class="codigo"></p>
-            <div class="card-rodape">
-                <span class="quantidade">40 unidades</span>
-                <span class="status disponivel">Disponível</span>
-            </div>
-        </article>
-        </div>
-    </main>
-
     <script src="../static/js/detalhes.js"></script>
+    <script src="../static/js/estoque.js"></script>
+    <script src="../static/js/historico.js"></script>
 </body>
+
 </html>
