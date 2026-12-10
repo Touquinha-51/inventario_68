@@ -21,8 +21,8 @@ Qualquer usuário não logado deve ser redirecionado para essa página ao tentar
                 <h2>Criar Conta</h2>
 
                 <form method="POST" action="{% url 'criar_conta' %}">
+                    <!--{% csrf_token %}-->
 
-                    {% csrf_token %}
                     <div class="user-senha">
                         <i class="fa-solid fa-circle-user icone-user"></i>
                         <br>
@@ -33,7 +33,7 @@ Qualquer usuário não logado deve ser redirecionado para essa página ao tentar
                     <div class="user-email">
                         <i class="fa-solid fa-envelope icone-email"></i>
                         <br>
-                        <input type="text" placeholder="Email" name="email" id="email-cad" required>
+                        <input type="text" placeholder="Email" name="email" id="email-cad"  class="escrever-user-senha" required>
                         <small class="msg-erro-campos"></small>
                     </div>
 

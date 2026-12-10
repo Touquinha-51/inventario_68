@@ -1,0 +1,140 @@
+<!-- {% load static %} -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Criar Projeto</title>
+    <link rel="stylesheet" href="../static/css/criar-proj.css">
+    <link rel="icon" href="../static/img/favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-quadrado">
+            <h1 class="titulo-pag">Criar Projeto</h1>
+
+            <div id="erros" class="alerta" role="alert" hidden></div>
+
+            <br>
+
+            <form id="form-criar-projeto" method="POST" action="{% url 'criar_projeto' %}" enctype="multipart/form-data">
+                <!-- {% csrf_token %} -->
+
+
+                <section class="secao">
+                    <h2 class="secao-titulo">
+                        <span class="secao-num">1</span> Imagens do projeto
+                        <small class="secao-extra"><span id="contador-imagens">0</span>/5</small>
+                    </h2>
+
+                    <!-- Imagens -->
+                    <div class="imagens" id="imagens">
+                        <label class="slot slot--capa">
+                            <input type="file" name="imagem_1" accept="image/jpeg,image/png,image/webp">
+                            <span class="slot-icone">+</span>
+                            <span class="slot-texto">Capa</span>
+                            <img class="slot-preview" alt="" hidden>
+                            <button type="button" class="slot-remover" aria-label="Remover imagem" hidden>×</button>
+                        </label>
+
+                        <label class="slot">
+                            <input type="file" name="imagem_2" accept="image/jpeg,image/png,image/webp">
+                            <span class="slot-icone">+</span>
+                            <span class="slot-texto">Imagem 2</span>
+                            <img class="slot-preview" alt="" hidden>
+                            <button type="button" class="slot-remover" aria-label="Remover imagem" hidden>×</button>
+                        </label>
+
+                        <label class="slot">
+                            <input type="file" name="imagem_3" accept="image/jpeg,image/png,image/webp">
+                            <span class="slot-icone">+</span>
+                            <span class="slot-texto">Imagem 3</span>
+                            <img class="slot-preview" alt="" hidden>
+                            <button type="button" class="slot-remover" aria-label="Remover imagem" hidden>×</button>
+                        </label>
+
+                        <label class="slot">
+                            <input type="file" name="imagem_4" accept="image/jpeg,image/png,image/webp">
+                            <span class="slot-icone">+</span>
+                            <span class="slot-texto">Imagem 4</span>
+                            <img class="slot-preview" alt="" hidden>
+                            <button type="button" class="slot-remover" aria-label="Remover imagem" hidden>×</button>
+                        </label>
+
+                        <label class="slot">
+                            <input type="file" name="imagem_5" accept="image/jpeg,image/png,image/webp">
+                            <span class="slot-icone">+</span>
+                            <span class="slot-texto">Imagem 5</span>
+                            <img class="slot-preview" alt="" hidden>
+                            <button type="button" class="slot-remover" aria-label="Remover imagem" hidden>×</button>
+                        </label>
+                    </div>
+                    <p class="aviso" id="aviso-imagens" role="status"></p>
+                </section>
+
+                <!-- Título -->
+                <section class="secao">
+                    <h2 class="secao-titulo"><span class="secao-num">2</span> Nome do projeto</h2>
+                    <input class="campo" id="nome" type="text" name="nome" maxlength="55"
+                        placeholder="Ex.: Sensor de temperatura com Arduino">
+                </section>
+
+                <!-- Colaboradores -->
+                <section class="secao">
+                    <h2 class="secao-titulo"><span class="secao-num">3</span> Colaboradores</h2>
+
+                    <div class="ac">
+                        <input class="campo" id="colab-nome" type="text" maxlength="60" autocomplete="off"
+                            placeholder="Buscar colaboradores por nome ou e-mail…" aria-label="Buscar colaborador">
+                    </div>
+
+                    <ul class="colaboradores" id="colaboradores">
+                        <li class="colaborador colaborador--fixo">
+                            <span class="avatar">LE</span>
+                            <span class="colaborador-nome">Leo (você)</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Componentes -->
+                <section class="secao">
+                    <h2 class="secao-titulo"><span class="secao-num">4</span> Componentes e quantidades</h2>
+
+                    <div class="componentes-cabecalho">
+                        <span class="componente-texto">Componente</span>
+                        <span class="componente-texto">   Quantidade</span>
+                        <span class="componente-texto"></span>
+                    </div>
+                    <div class="componentes" id="componentes"></div>
+
+                    <button type="button" id="add-componente" class="botao botao--secundario">+ Adicionar
+                        componente</button>
+                </section>
+
+                <!-- Botão -->
+                <button class="botao botao--primario" type="submit">Criar projeto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Molde de uma linha de componente: o JS clona esse bloco -->
+    <template id="tpl-componente">
+        <div class="componente">
+            <div class="ac">
+                <input class="campo" type="text" name="componente_nome" maxlength="100" autocomplete="off"
+                    placeholder="Buscar ou digitar componente…" aria-label="Nome do componente">
+                <input type="hidden" name="componente_id" value="">
+            </div>
+            <input class="campo campo--qtd" type="number" name="componente_qtd" min="1" max="20" oninput="validarFaixa(this)" value="1" aria-label="Quantidade">
+            <button type="button" class="botao-icone" data-remover aria-label="Remover componente">×</button>
+        </div>
+    </template>
+
+    </div>
+    <script src="../static/js/criar-projeto.js"></script>
+</body>
+
+</html>

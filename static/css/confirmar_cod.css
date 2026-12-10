@@ -6,7 +6,8 @@ body {
 
 .container {
     background: linear-gradient(135deg, #0e0d1b 0%, #1b2433 50%, #324252 100%);
-    height: 100vh;
+    min-height: 100vh;
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -27,7 +28,7 @@ body {
 }
 
 .login-quadrado {
-    width: 350px;
+    width: min(350px, 100%);
     background: #0B6BFF;
     border-radius: 20px;
     padding: 15px 35px 30px 35px;
@@ -101,9 +102,12 @@ p {
 }
 
 .reenviar-cod {
-    color: rgb(231, 217, 217);
+    display: block;
+    margin: 0 auto;
+    background: none;
+    border: none;
+    color: rgb(235, 211, 211);
     font-size: 15px;
     font-family: "Archivo Black", Times, serif;
-    text-align: center;
     cursor: pointer;
 }

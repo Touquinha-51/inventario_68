@@ -1,0 +1,522 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+
+@import url('https://fonts.googleaps.com/css2?family=Alfa+Slab+One&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fundo-pagina);
+    color: var(--texto);
+}
+
+.container {
+    background: linear-gradient(135deg, #0e0d1b 0%, #1b2433 50%, #324252 100%);
+    min-height: 100vh;
+    width: 100%;
+    padding-bottom: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0px;
+    position: relative;
+    isolation: isolate;
+    padding: 40px 20px;
+}
+
+.container::after {
+    content: "";
+    background-image: url("../img/caixas-fundo-login.png");
+    background-position: center;
+    background-size: cover;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Div container: caixa azul */
+
+.login-quadrado {
+    width: min(680px, 100%);
+    background: #243044;
+    border-radius: 20px;
+    padding: 25px 40px 40px 35px;
+    box-shadow: 0px 10px 30px #00000056;
+    z-index: 1;
+}
+
+.titulo-pag {
+    color: white;
+    font-weight: 75;
+    text-align: center;
+    font-family: "Archivo Black", sans-serif;
+}
+
+/* Seções (blocos dentro da caixa) */
+.secao {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.secao-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    color: white;
+}
+
+.secao-num {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #0F172A;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.secao-extra {
+    margin-left: auto;
+    font-weight: 400;
+    color: white;
+}
+
+/* Campos user */
+.campo {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    color: white;
+    background-color: #0F172A;
+}
+
+.campo:focus {
+    outline: none;
+    border-color: white;
+}
+
+/* para tirar as setinhas do input number (componentes) */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Imagens */
+.imagens {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.slot {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: 2px dashed white;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.15s;
+}
+
+.slot:hover, .slot:focus-within {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* O input some visualmente, mas continua acessível pelo teclado */
+.slot input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.slot-icone {
+    font-size: 1.6rem;
+    line-height: 1;
+    color: white;
+}
+
+.slot-texto {
+    font-size: 0.75rem;
+    color: white;
+}
+
+.slot--capa {
+    border-style: solid;
+}
+
+/* Colaboradores */
+.colaboradores {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.colaborador {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px 4px 4px;
+    border-radius: 99px;
+    background-color: #0F172A;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 50%;
+    background: #0B6BFF;
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.colaborador--add {
+    background: transparent;
+    border: 2px dashed #0B6BFF;
+    color: white;
+    cursor: pointer;
+}
+
+.colaborador--add .avatar {
+    background: #0B6BFF;
+    color: #0F172A;
+}
+
+/* Componentes e quantidades */
+.componentes {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.componentes-cabecalho, .componente {
+    display: grid;
+    grid-template-columns: 1fr 90px 38px;
+    gap: 8px;
+}
+
+.componentes-cabecalho {
+    font-size: 0.8rem;
+    color: #ffffff;
+    padding: 0 4px;
+}
+
+/* Botão */
+.botao {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 10px;
+    background-color: #2563EB;
+    color: white;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.botao:hover {
+    background: #1D4ED8;
+
+}
+
+.botao:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Telas pequenas */
+@media (max-width: 520px) {
+    .container {
+        padding: 16px;
+    }
+
+    .imagens {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .componentes-cabecalho, .componente {
+        grid-template-columns: 1fr 70px 38px;
+    }
+
+    .colab-add {
+        flex-direction: column;
+    }
+}
+
+
+
+
+
+/* JS */
+
+/* Imagens: prévia e remover */
+.slot {
+    overflow: hidden;
+}
+
+.slot-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slot-preview[hidden], .slot-remover[hidden] {
+    display: none;
+}
+
+.slot--cheio {
+    border-style: solid;
+}
+
+.slot-remover {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--branco);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.slot-remover:hover {
+    background: #b91c1c;
+}
+
+/* O input fica por baixo do botão de remover */
+.slot input {
+    z-index: 1;
+}
+
+.slot--cheio .slot-icone, .slot--cheio .slot-texto {
+    display: none;
+}
+
+/* Colaboradores */
+.colab-add {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.colab-add .botao {
+    flex: none;
+}
+
+.colaborador-remover {
+    border: 0;
+    background: none;
+    color: #64748b;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.colaborador-remover:hover {
+    color: #b91c1c;
+}
+
+/* Componentes */
+.botao-icone {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #0F172A;
+    color: #1d4ed8;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.botao-icone:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.botao--secundario {
+    padding: 10px 16px;
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.botao--secundario:hover {
+    background: #8bb2b8;
+}
+
+.colab-add, .botao--secundario, #add-componente {
+    width: auto;
+    display: inline-block;
+}
+
+.botao--primario:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Sugestões de escrita */
+.ac {
+    position: relative;
+    min-width: 0;
+}
+
+.ac__lista {
+    position: absolute;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    max-height: 290px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background: white;
+    color: #0F172A;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35);
+}
+
+.ac__lista[hidden] {
+    display: none;
+}
+
+.ac__item {
+    padding: 0 14px;
+    cursor: pointer;
+}
+
+.ac__item+.ac__item .ac__linha {
+    border-top: 1px solid #e2e8f0;
+}
+
+.ac__item--ativo {
+    background: #dbeafe;
+}
+
+.ac__linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+.ac__texto {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+}
+
+.ac__titulo {
+    font-size: 0.98rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ac__sub {
+    font-size: 0.85rem;
+    color: #64748b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* trecho que combina com o que foi digitado */
+.ac__lista mark {
+    background: none;
+    color: #1d4ed8;
+    font-weight: 700;
+}
+
+.ac__etiqueta {
+    flex: none;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.ac__linha--novo,
+.ac__titulo {
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+.ac__vazio {
+    padding: 14px;
+    color: #64748b;
+    font-size: 0.92rem;
+}
+
+/* avatar maior dentro da lista + foto de perfil */
+.ac__linha {
+    font-size: 0.85rem;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 0.85rem;
+}
+
+.avatar {
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* espaço entre o campo de busca e os chips de colaboradores */
+.ac+.colaboradores {
+    margin-top: 12px;
+}
