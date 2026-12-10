@@ -37,11 +37,11 @@
                     <h2>Projetos do Laboratório</h2>
                     <p>Acompanhe seus desenvolvimentos e explore o que outros alunos estão construindo.</p>
                 </div>
-                <a href="./criar_projeto.html" class="btn-criar-projeto">+ Novo Projeto</a>
+                <a href="./criar_projeto.html" class="btn-criar-projeto apenas-logado">+ Novo Projeto</a>
             </div>
 
             <!-- SEÇÃO 1: Projetos do próprio usuário -->
-            <section class="secao-projetos">
+            <section class="secao-projetos secao-apenas-usuario" style="display: none;">
                 <div class="titulo-secao">
                     <h3>Meus Projetos</h3>
                     <span class="contador-badge">1</span>
@@ -71,6 +71,17 @@
             </section>
 
             <hr class="divisor">
+
+            <!-- Barra de moderação visível apenas para Admin -->
+            <div class="acoes-admin-projeto apenas-admin">
+                <button type="button" class="btn-admin-remover-proj" onclick="this.closest('.card-projeto').remove()">
+                    Remover Projeto
+                </button>
+                <button type="button" class="btn-admin-banir-user"
+                    onclick="alert('Usuário e seus projetos foram removidos.')">
+                    Remover Usuário
+                </button>
+            </div>
 
             <!-- SEÇÃO 2: Projetos de outros alunos -->
             <section class="secao-projetos">

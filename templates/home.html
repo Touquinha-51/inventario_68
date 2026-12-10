@@ -10,7 +10,7 @@
     <link rel="icon" href="../static/img/favicon.ico" type="image/x-icon">
 </head>
 
-<body>
+<body class="role-usuario">
     <div class="homepage">
         <nav class="navbar">
             <img href="./home.html" src="../static/img/logo-inv-branco.png" alt="Logo do Inventário 68"
@@ -20,36 +20,44 @@
             <ul class="links-nav">
                 <li><a href="./inventario.html">Componentes</a></li>
                 <li><a href="./projetos.html">Projetos</a></li>
-                <li><a href=".//criar_projeto.html">+ Criar</a></li>
+                <!-- Visível apenas para Usuário e Admin -->
+                <li class="apenas-logado"><a href="./criar_projeto.html">+ Criar</a></li>
                 <!--<li><img src="#" alt="criar projeto"></li>-->
             </ul>
 
-            <a href="./perfil.html">
-                <img src="../static/img/usuario_botao.png" alt="Botão de usuário" class="usuario-botao">
-            </a>
+            <!-- Visitante vê botão de Login; Logados veem ícone de Perfil -->
+            <div class="area-auth-nav">
+                <a href="./login.html" class="btn-login-nav apenas-visitante">Entrar</a>
+                <a href="./perfil.html" class="apenas-logado">
+                    <img src="../static/img/usuario_botao.png" alt="Botão de usuário" class="usuario-botao">
+                </a>
+            </div>
         </nav>
 
-        <div class="cards_grade">
-            <div class="card">
-                <img src="../static/img/proj1.png" class="imagem-proj" alt="Imagem de projeto de alunos">
-
-                <div class="card_body">
-                    <p class="nome-proj">Nome do projeto</p>
-                    <a href="#" class="veja_mais">Veja mais</a>
-                </div>
+        <main class="container-home">
+            <div class="cabecalho-home">
+                <h2 id="titulo-home-projetos">Meus Projetos</h2>
+                <a href="./projetos.html" class="btn-ver-todos">Ver todos os projetos →</a>
             </div>
 
-            <!--Card-->
+            <div class="cards_grade">
+                <div class="card">
+                    <img src="../static/img/proj1.png" class="imagem-proj" alt="Imagem de projeto">
+                    <div class="card_body">
+                        <p class="nome-proj">Estação Meteorológica IoT</p>
+                        <a href="./projetos.html" class="veja_mais">Veja mais</a>
+                    </div>
+                </div>
 
-            <div class="card">
-                <img src="../static/img/proj1.png" class="imagem-proj" alt="Imagem de projeto de alunos">
-
-                <div class="card_body">
-                    <p class="nome-proj">Nome do projeto</p>
-                    <a href="#" class="veja_mais">Veja mais</a>
+                <div class="card">
+                    <img src="../static/img/proj1.png" class="imagem-proj" alt="Imagem de projeto">
+                    <div class="card_body">
+                        <p class="nome-proj">Braço Robótico 4 Eixos</p>
+                        <a href="./projetos.html" class="veja_mais">Veja mais</a>
+                    </div>
                 </div>
             </div>
-        </div>
+        </main>
     </div>
 
     <script src="../static/js/controle_acesso.js"></script>

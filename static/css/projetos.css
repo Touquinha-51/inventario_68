@@ -334,3 +334,60 @@ body{
   background-color: #2563eb;
   color: #ffffff;
 }
+
+/* === CONTROLE DE VISIBILIDADE POR PERFIL === */
+.apenas-visitante,
+.apenas-logado,
+.apenas-usuario,
+.apenas-admin {
+  display: none !important;
+}
+
+body.role-visitante .apenas-visitante {
+  display: inline-flex !important;
+}
+
+body.role-usuario .apenas-logado,
+body.role-usuario .apenas-usuario {
+  display: inline-flex !important;
+}
+
+body.role-admin .apenas-logado,
+body.role-admin .apenas-admin {
+  display: inline-flex !important;
+}
+
+/* Barra flutuante para alternar os 3 perfis */
+.seletor-role {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background-color: #0f172a;
+  border: 1px solid #3b82f6;
+  padding: 8px 14px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 9999;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.seletor-role button {
+  background: transparent;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.seletor-role button.ativo {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}

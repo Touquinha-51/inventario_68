@@ -1,123 +1,261 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-    margin: 0%;
-}
-
-.logo_inv68 {
-    width: 280px;
-    height: auto;
-    margin: 0;
-    justify-self: start;
-}
-
-.navbar {
-    background-color: #102350;
-    border-bottom-left-radius: 15px;
-    border-top-right-radius: 1px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    width: 100%;
-    height: 100px;
-    padding: 10px 20px;
-    position: relative;
-    z-index: 10;
-}
-
-.navbar > a {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-}
-
-.usuario-botao {
-    width: 60px;
-    height: auto;
-    display: block;
-}
-
-.cards_grade {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    padding-top: 20px;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    justify-content: row;
-    background: white;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    transition: transform 0.25s ease, box-shadow 0.25 ease;
-    text-decoration: none;
-    display: block;
-    z-index: 2;
-    padding: 15px;
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 .homepage {
-    background: linear-gradient(135deg, #0e0d1b 0%, #1b2433 50%, #324252 100%);
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0px;
-    position: relative;
+  background: linear-gradient(135deg, #0e0d1b 0%, #1b2433 50%, #324252 100%);
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 0;
 }
 
 .homepage::after {
-    content: "";
-    background-image: url("../img/caixas-fundo-login.png");
-    background-position: center;
-    background-size: cover;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
+  content: "";
+  background-image: url("../img/caixas-fundo-login.png");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
 }
 
-.imagem-proj {
-    border-radius: 10px;
-    padding: 0;
-}
-
-.nome-proj {
-    font-size: 16px;
-    font-weight: bold;    
-}
-
+/* Navbar */
 .navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    height: 100px;
-    padding: 0 20px;
-    box-sizing: border-box;
+  background-color: #102350;
+  border-bottom-left-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100px;
+  padding: 0 28px;
+  position: relative;
+  z-index: 10;
+}
+
+.logo_inv68 {
+  width: 240px;
+  height: auto;
+  display: block;
 }
 
 .links-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    grid-column: 2;
-    grid-row: 1;
-    gap: 15px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  list-style: none;
 }
 
 .links-nav li a {
-    color: white;
-    text-decoration: none;
-    display: block;
-    font-family: 'Archivo Black', sans-serif;
-    font-weight: 500;
-    font-size: 15px;
-    padding: 8px 12px;
+  color: white;
+  text-decoration: none;
+  display: block;
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 8px 12px;
+}
+
+.links-nav li a:hover {
+  color: #60a5fa;
+}
+
+.area-auth-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 100px;
+}
+
+.usuario-botao {
+  width: 56px;
+  height: auto;
+  display: block;
+}
+
+.btn-login-nav {
+  background-color: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 14px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+
+.btn-login-nav:hover {
+  background-color: #1d4ed8;
+}
+
+/* Conteúdo Centralizado da Home */
+.container-home {
+  max-width: 900px;
+  width: 100%;
+  margin: 40px auto;
+  padding: 0 24px;
+  z-index: 2;
+}
+
+.cabecalho-home {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.cabecalho-home h2 {
+  color: #ffffff;
+  font-size: 1.6rem;
+}
+
+.btn-ver-todos {
+  background-color: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.btn-ver-todos:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* Grade de Cards Centralizada */
+.cards_grade {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 32px;
+  width: 100%;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  width: 300px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.imagem-proj {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.card_body {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nome-proj {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.veja_mais {
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.veja_mais:hover {
+  text-decoration: underline;
+}
+
+/* === CONTROLE DE VISIBILIDADE POR PERFIL === */
+.apenas-visitante,
+.apenas-logado,
+.apenas-usuario,
+.apenas-admin {
+  display: none !important;
+}
+
+body.role-visitante .apenas-visitante {
+  display: inline-flex !important;
+}
+
+body.role-usuario .apenas-logado,
+body.role-usuario .apenas-usuario {
+  display: inline-flex !important;
+}
+
+body.role-admin .apenas-logado,
+body.role-admin .apenas-admin {
+  display: inline-flex !important;
+}
+
+/* Barra flutuante para alternar os 3 perfis */
+.seletor-role {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background-color: #0f172a;
+  border: 1px solid #3b82f6;
+  padding: 8px 14px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 9999;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.seletor-role button {
+  background: transparent;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.seletor-role button.ativo {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
 }
