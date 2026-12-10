@@ -1,13 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
 
-*{
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, sans-serif;
 }
 
-body{
+body {
     margin: 0%;
     background-color: #1b2433;
 }
@@ -20,29 +20,34 @@ body{
 }
 
 .pagina {
-  background: linear-gradient(135deg, #0e0d1b 0%, #1b2433 50%, #324252 100%);
-  min-height: 100vh; /* Cresce junto com a página ao rolar */
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch; /* Mantém a navbar e o conteúdo ocupando toda a largura */
-  position: relative;
-  z-index: 0; /* Garante que botões e inputs continuem clicáveis */
+    background: linear-gradient(135deg, #0e0d1b 0%, #1b2433 50%, #324252 100%);
+    min-height: 100vh;
+    /* Cresce junto com a página ao rolar */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    /* Mantém a navbar e o conteúdo ocupando toda a largura */
+    position: relative;
+    z-index: 0;
+    /* Garante que botões e inputs continuem clicáveis */
 }
 
 .pagina::after {
-  content: "";
-  background-image: url("../img/caixas-fundo-login.png");
-  background-position: center;
-  background-size: cover;
-  background-attachment: fixed; /*mantém o desenho das caixas fixo enquanto rola */
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none; /* Garante que a imagem nunca intercepte cliques */
+    content: "";
+    background-image: url("../img/caixas-fundo-login.png");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    /*mantém o desenho das caixas fixo enquanto rola */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    /* Garante que a imagem nunca intercepte cliques */
 }
 
 .navbar {
@@ -59,7 +64,7 @@ body{
     z-index: 10;
 }
 
-.navbar > a {
+.navbar>a {
     grid-column: 3;
     grid-row: 1;
     justify-self: end;
@@ -105,234 +110,234 @@ body{
 
 /* Conteúdo Principal */
 .container-projetos {
-  max-width: 1120px;
-  width: 100%;
-  margin: 36px auto;
-  padding: 0 24px;
+    max-width: 1120px;
+    width: 100%;
+    margin: 36px auto;
+    padding: 0 24px;
 }
 
 /* Cabeçalho + Botão Criar Projeto */
 .topo-pagina {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-  color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    color: white;
 }
 
 .topo-pagina h2 {
-  font-size: 1.7rem;
-  margin-bottom: 4px;
+    font-size: 1.7rem;
+    margin-bottom: 4px;
 }
 
 .topo-pagina h2 {
-  font-size: 1.7rem;
-  margin-bottom: 4px;
-  color: #ffffff;
+    font-size: 1.7rem;
+    margin-bottom: 4px;
+    color: #ffffff;
 }
 
 .btn-criar-projeto {
-  background-color: #2563eb;
-  color: #ffffff;
-  text-decoration: none;
-  padding: 11px 20px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: background-color 0.15s, transform 0.15s;
+    background-color: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.15s, transform 0.15s;
 }
 
 .btn-criar-projeto:hover {
-  background-color: #1d4ed8;
-  transform: translateY(-2px);
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
 }
 
 /* Seções */
 .secao-projetos {
-  margin-bottom: 24px;
+    margin-bottom: 24px;
 }
 
 .titulo-secao {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
 }
 
 .titulo-secao h3 {
-  font-size: 1.25rem;
-  color: #f1f5f9;
+    font-size: 1.25rem;
+    color: #f1f5f9;
 }
 
 .contador-badge {
-  background-color: #1e293b;
-  border: 1px solid #334155;
-  color: #94a3b8;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: 999px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
 }
 
 .divisor {
-  border: none;
-  border-top: 1px solid #334155;
-  margin: 32px 0;
+    border: none;
+    border-top: 1px solid #334155;
+    margin: 32px 0;
 }
 
 /* Grade de Cards */
 .grade-projetos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
 }
 
 .card-projeto {
-  background-color: #243044;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: transform 0.15s, border-color 0.15s;
+    background-color: #243044;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.15s, border-color 0.15s;
 }
 
 .card-projeto:hover {
-  transform: translateY(-3px);
-  border-color: #3b82f6;
+    transform: translateY(-3px);
+    border-color: #3b82f6;
 }
 
 /* Borda sutil para diferenciar os projetos do próprio usuário */
 .card-projeto.destaque-meu {
-  border-left: 4px solid #3b82f6;
+    border-left: 4px solid #3b82f6;
 }
 
 .card-topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
 }
 
 .badge-autor {
-  background-color: rgba(59, 130, 246, 0.18);
-  color: #60a5fa;
-  padding: 3px 8px;
-  border-radius: 5px;
-  font-weight: 600;
+    background-color: rgba(59, 130, 246, 0.18);
+    color: #60a5fa;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: 600;
 }
 
 .autor {
-  color: #94a3b8;
+    color: #94a3b8;
 }
 
 .autor strong {
-  color: #e2e8f0;
+    color: #e2e8f0;
 }
 
 /* Status do Projeto */
 .status {
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
 }
 
 .status.andamento {
-  background-color: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
 }
 
 .status.concluido {
-  background-color: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
 }
 
 .card-projeto h4 {
-  font-size: 1.1rem;
-  color: #ffffff;
+    font-size: 1.1rem;
+    color: #ffffff;
 }
 
 .descricao {
-  font-size: 0.88rem;
-  color: #cbd5e1;
-  line-height: 1.45;
-  flex: 1;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+    flex: 1;
 }
 
 /* Tags de componentes usados no projeto */
 .componentes-usados {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
 .tag-comp {
-  background-color: #161f2c;
-  border: 1px solid #334155;
-  color: #94a3b8;
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 4px;
+    background-color: #161f2c;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 4px;
 }
 
 /* Rodapé do Card */
 .card-rodape {
-  margin-top: 6px;
-  padding-top: 10px;
-  border-top: 1px solid #334155;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.82rem;
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
 }
 
 .data {
-  color: #64748b;
+    color: #64748b;
 }
 
 .link-detalhes {
-  color: #60a5fa;
-  text-decoration: none;
-  font-weight: 600;
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: 600;
 }
 
 .link-detalhes:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 /* Bloco quando o usuário ainda não tem projetos */
 .estado-vazio {
-  grid-column: 1 / -1;
-  background-color: rgba(36, 48, 68, 0.6);
-  border: 1px dashed #475569;
-  border-radius: 10px;
-  padding: 28px;
-  text-align: center;
-  color: #94a3b8;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+    grid-column: 1 / -1;
+    background-color: rgba(36, 48, 68, 0.6);
+    border: 1px dashed #475569;
+    border-radius: 10px;
+    padding: 28px;
+    text-align: center;
+    color: #94a3b8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
 }
 
 .btn-secundario {
-  background-color: #1e293b;
-  border: 1px solid #3b82f6;
-  color: #60a5fa;
-  text-decoration: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 0.88rem;
-  font-weight: 600;
+    background-color: #1e293b;
+    border: 1px solid #3b82f6;
+    color: #60a5fa;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
 }
 
 .btn-secundario:hover {
-  background-color: #2563eb;
-  color: #ffffff;
+    background-color: #2563eb;
+    color: #ffffff;
 }
 
 /* === CONTROLE DE VISIBILIDADE POR PERFIL === */
@@ -340,54 +345,96 @@ body{
 .apenas-logado,
 .apenas-usuario,
 .apenas-admin {
-  display: none !important;
+    display: none !important;
 }
 
 body.role-visitante .apenas-visitante {
-  display: inline-flex !important;
+    display: inline-flex !important;
 }
 
 body.role-usuario .apenas-logado,
 body.role-usuario .apenas-usuario {
-  display: inline-flex !important;
+    display: inline-flex !important;
 }
 
 body.role-admin .apenas-logado,
 body.role-admin .apenas-admin {
-  display: inline-flex !important;
+    display: inline-flex !important;
 }
 
 /* Barra flutuante para alternar os 3 perfis */
 .seletor-role {
-  position: fixed;
-  bottom: 16px;
-  right: 16px;
-  background-color: #0f172a;
-  border: 1px solid #3b82f6;
-  padding: 8px 14px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  z-index: 9999;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-  font-size: 0.78rem;
-  color: #cbd5e1;
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background-color: #0f172a;
+    border: 1px solid #3b82f6;
+    padding: 8px 14px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 9999;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    font-size: 0.78rem;
+    color: #cbd5e1;
 }
 
 .seletor-role button {
-  background: transparent;
-  border: 1px solid #334155;
-  color: #94a3b8;
-  padding: 4px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  font-size: 0.75rem;
-  font-weight: 600;
+    background: transparent;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 600;
 }
 
 .seletor-role button.ativo {
-  background-color: #2563eb;
-  border-color: #2563eb;
-  color: #ffffff;
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
 }
+
+.acoes-admin-projeto {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed #475569;
+}
+
+.btn-admin-remover-proj,
+.btn-admin-banir-user {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+.btn-admin-remover-proj {
+    background-color: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+}
+
+.btn-admin-remover-proj:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.btn-admin-banir-user {
+    background-color: #991b1b;
+    color: #ffffff;
+}
+
+.btn-admin-banir-user:hover {
+    background-color: #7f1d1d;
+}
+
+/* Garante que a barra apareça em flex quando o body tiver role-admin */
+body.role-admin .acoes-admin-projeto.apenas-admin {
+    display: flex !important;

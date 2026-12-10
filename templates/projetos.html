@@ -92,7 +92,7 @@
 
                 <div class="grade-projetos">
                     <!-- Card Aluno 1 -->
-                    <article class="card-projeto">
+                    <article class="card-projeto" data-autor="Mariana Silva">
                         <div class="card-topo">
                             <span class="autor">Por <strong>Mariana Silva</strong></span>
                             <span class="status concluido">Concluído</span>
@@ -109,10 +109,16 @@
                             <span class="data">10/12/2026</span>
                             <a href="#" class="link-detalhes">Ver projeto →</a>
                         </div>
+
+                        <!-- Barra exclusiva do Admin -->
+                        <div class="acoes-admin-projeto apenas-admin">
+                            <button type="button" class="btn-admin-remover-proj">Remover Projeto</button>
+                            <button type="button" class="btn-admin-banir-user">Remover Usuário</button>
+                        </div>
                     </article>
 
                     <!-- Card Aluno 2 -->
-                    <article class="card-projeto">
+                    <article class="card-projeto" data-autor="Lucas Andrade">
                         <div class="card-topo">
                             <span class="autor">Por <strong>Lucas Andrade</strong></span>
                             <span class="status andamento">Em andamento</span>
@@ -129,6 +135,12 @@
                             <span class="data">08/12/2026</span>
                             <a href="#" class="link-detalhes">Ver projeto →</a>
                         </div>
+
+                        <!-- Barra exclusiva do Admin -->
+                        <div class="acoes-admin-projeto apenas-admin">
+                            <button type="button" class="btn-admin-remover-proj">Remover Projeto</button>
+                            <button type="button" class="btn-admin-banir-user">Remover Usuário</button>
+                        </div>
                     </article>
                 </div>
             </section>
@@ -137,6 +149,7 @@
 
     </div>
     <script src="../static/js/controle_acesso.js"></script>
+    <script src="../static/js/remover_usuario_proj.js"></script>
 </body>
 
 </html>

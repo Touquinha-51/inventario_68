@@ -39,13 +39,16 @@ body {
 
 .pagina {
   background: linear-gradient(135deg, #0e0d1b 0%, #1b2433 50%, #324252 100%);
-  min-height: 100vh; /* Cresce junto com a página ao rolar */
+  min-height: 100vh;
+  /* Cresce junto com a página ao rolar */
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: stretch; /* Mantém a navbar e o conteúdo ocupando toda a largura */
+  align-items: stretch;
+  /* Mantém a navbar e o conteúdo ocupando toda a largura */
   position: relative;
-  z-index: 0; /* Garante que botões e inputs continuem clicáveis */
+  z-index: 0;
+  /* Garante que botões e inputs continuem clicáveis */
 }
 
 .pagina::after {
@@ -53,14 +56,16 @@ body {
   background-image: url("../img/caixas-fundo-login.png");
   background-position: center;
   background-size: cover;
-  background-attachment: fixed; /*mantém o desenho das caixas fixo enquanto rola */
+  background-attachment: fixed;
+  /*mantém o desenho das caixas fixo enquanto rola */
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
   z-index: -1;
-  pointer-events: none; /* Garante que a imagem nunca intercepte cliques */
+  pointer-events: none;
+  /* Garante que a imagem nunca intercepte cliques */
 }
 
 .navbar {
@@ -455,4 +460,123 @@ body.role-admin .apenas-admin {
   background-color: #2563eb;
   border-color: #2563eb;
   color: #ffffff;
+}
+
+.topo-inventario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.btn-admin-add {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-admin-add:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-remover-card {
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.btn-remover-card:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 16px;
+}
+
+.modal-overlay.oculto {
+  display: none;
+}
+
+.modal-box {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  color: #f8fafc;
+}
+
+.modal-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.btn-fechar-modal {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.campo-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.campo-modal label {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.campo-modal input,
+.campo-modal select,
+.campo-modal textarea {
+  padding: 8px 10px;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #f8fafc;
+  font-size: 0.9rem;
+}
+
+.linha-dupla-modal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-salvar-modal {
+  width: 100%;
+  padding: 10px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
 }

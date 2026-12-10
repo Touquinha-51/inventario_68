@@ -511,11 +511,69 @@
                 </article>
             </div>
         </main>
+
+        <!-- Modal do Admin para Adicionar Componente -->
+        <div id="modal-novo-comp" class="modal-overlay oculto">
+            <div class="modal-box">
+                <div class="modal-cabecalho">
+                    <h3>Adicionar Novo Componente</h3>
+                    <button type="button" id="btn-fechar-modal-comp" class="btn-fechar-modal">&times;</button>
+                </div>
+
+                <form id="form-novo-componente">
+                    <div class="campo-modal">
+                        <label for="novo-comp-nome">Nome do componente</label>
+                        <input type="text" id="novo-comp-nome" placeholder="Ex: Sensor Ultrassônico HC-SR04" required>
+                    </div>
+
+                    <div class="linha-dupla-modal">
+                        <div class="campo-modal">
+                            <label for="novo-comp-categoria">Categoria</label>
+                            <select id="novo-comp-categoria">
+                                <option value="Microcontrolador">Microcontrolador</option>
+                                <option value="Passivo">Passivo</option>
+                                <option value="Entrada">Entrada</option>
+                                <option value="Saída">Saída</option>
+                                <option value="Plataforma">Plataforma</option>
+                                <option value="Instrumento">Instrumento</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-modal">
+                            <label for="novo-comp-gaveta">Gaveta</label>
+                            <input type="text" id="novo-comp-gaveta" placeholder="Ex: Gaveta B2" required>
+                        </div>
+                    </div>
+
+                    <div class="linha-dupla-modal">
+                        <div class="campo-modal">
+                            <label for="novo-comp-disp">Qtd. Disponível</label>
+                            <input type="number" id="novo-comp-disp" min="0" value="5" required>
+                        </div>
+
+                        <div class="campo-modal">
+                            <label for="novo-comp-total">Qtd. Total</label>
+                            <input type="number" id="novo-comp-total" min="1" value="5" required>
+                        </div>
+                    </div>
+
+                    <div class="campo-modal">
+                        <label for="novo-comp-desc">Descrição técnica</label>
+                        <textarea id="novo-comp-desc" rows="3"
+                            placeholder="Para que serve e como funciona no circuito..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-salvar-modal">Salvar Componente</button>
+                </form>
+            </div>
+        </div>
     </div>
+
     <script src="../static/js/detalhes.js"></script>
     <script src="../static/js/estoque.js"></script>
     <script src="../static/js/historico.js"></script>
     <script src="../static/js/controle_acesso.js"></script>
+    <script src="../static/js/editar_componentes.js"></script>
 </body>
 
 </html>
