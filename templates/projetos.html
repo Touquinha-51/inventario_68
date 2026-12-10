@@ -10,23 +10,122 @@
 </head>
 
 <body>
-    <nav class="navbar">
-        <a href="./home.html">
-            <img src="../static/img/logo-inv-branco.png" alt="Logo do Inventário 68" class="logo_inv68">
-        </a>
+    <div class="pagina">
+        <nav class="navbar">
+            <a href="./home.html">
+                <img src="../static/img/logo-inv-branco.png" alt="Logo do Inventário 68" class="logo_inv68">
+            </a>
 
 
-        <ul class="links-nav">
-            <li><a href="./inventario.html">Componentes</a></li>
-            <li><a href="./projetos.html">Projetos</a></li>
-            <li><a href="./criar_projeto.html">+ Criar</a></li>
-            <!--<li><img src="#" alt="criar projeto"></li>-->
-        </ul>
+            <ul class="links-nav">
+                <li><a href="./inventario.html">Componentes</a></li>
+                <li><a href="./projetos.html">Projetos</a></li>
+                <li><a href="./criar_projeto.html">+ Criar</a></li>
+                <!--<li><img src="#" alt="criar projeto"></li>-->
+            </ul>
 
-        <a href="./perfil.html">
-            <img src="../static/img/usuario_botao.png" alt="Botão de usuário" class="usuario-botao">
-        </a>
-    </nav>
+            <a href="./perfil.html">
+                <img src="../static/img/usuario_botao.png" alt="Botão de usuário" class="usuario-botao">
+            </a>
+        </nav>
+
+        <main class="container-projetos">
+
+            <!-- Cabeçalho com botão de ação principal -->
+            <div class="topo-pagina">
+                <div>
+                    <h2>Projetos do Laboratório</h2>
+                    <p>Acompanhe seus desenvolvimentos e explore o que outros alunos estão construindo.</p>
+                </div>
+                <a href="./criar_projeto.html" class="btn-criar-projeto">+ Novo Projeto</a>
+            </div>
+
+            <!-- SEÇÃO 1: Projetos do próprio usuário -->
+            <section class="secao-projetos">
+                <div class="titulo-secao">
+                    <h3>Meus Projetos</h3>
+                    <span class="contador-badge">1</span>
+                </div>
+
+                <div class="grade-projetos">
+                    <!-- Card Exemplo do Usuário -->
+                    <article class="card-projeto destaque-meu">
+                        <div class="card-topo">
+                            <span class="badge-autor">Seu projeto</span>
+                            <span class="status andamento">Em andamento</span>
+                        </div>
+                        <h4>Estação Meteorológica IoT</h4>
+                        <p class="descricao">Monitoramento de temperatura e umidade do laboratório com envio de dados
+                            via Wi-Fi.</p>
+                        <div class="componentes-usados">
+                            <span class="tag-comp">ESP32</span>
+                            <span class="tag-comp">Sensor DHT22</span>
+                            <span class="tag-comp">Protoboard</span>
+                        </div>
+                        <div class="card-rodape">
+                            <span class="data">Atualizado hoje</span>
+                            <a href="#" class="link-detalhes">Gerenciar →</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <hr class="divisor">
+
+            <!-- SEÇÃO 2: Projetos de outros alunos -->
+            <section class="secao-projetos">
+                <div class="titulo-secao">
+                    <h3>Projetos de Outros Alunos</h3>
+                    <span class="contador-badge">2</span>
+                </div>
+
+                <div class="grade-projetos">
+                    <!-- Card Aluno 1 -->
+                    <article class="card-projeto">
+                        <div class="card-topo">
+                            <span class="autor">Por <strong>Mariana Silva</strong></span>
+                            <span class="status concluido">Concluído</span>
+                        </div>
+                        <h4>Braço Robótico 4 Eixos</h4>
+                        <p class="descricao">Controle de precisão com servo motores e potenciômetros para triagem de
+                            peças.</p>
+                        <div class="componentes-usados">
+                            <span class="tag-comp">Arduino Uno R3</span>
+                            <span class="tag-comp">4x Servo SG90</span>
+                            <span class="tag-comp">Fonte 5V</span>
+                        </div>
+                        <div class="card-rodape">
+                            <span class="data">10/12/2026</span>
+                            <a href="#" class="link-detalhes">Ver projeto →</a>
+                        </div>
+                    </article>
+
+                    <!-- Card Aluno 2 -->
+                    <article class="card-projeto">
+                        <div class="card-topo">
+                            <span class="autor">Por <strong>Lucas Andrade</strong></span>
+                            <span class="status andamento">Em andamento</span>
+                        </div>
+                        <h4>Sensor de Estacionamento</h4>
+                        <p class="descricao">Alerta sonoro e visual progressivo conforme a aproximação de obstáculos.
+                        </p>
+                        <div class="componentes-usados">
+                            <span class="tag-comp">Ultrassônico HC-SR04</span>
+                            <span class="tag-comp">Buzzer</span>
+                            <span class="tag-comp">LED RGB</span>
+                        </div>
+                        <div class="card-rodape">
+                            <span class="data">08/12/2026</span>
+                            <a href="#" class="link-detalhes">Ver projeto →</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+    <script src="../static/js/controle_acesso.js"></script>
 </body>
 
 </html>
