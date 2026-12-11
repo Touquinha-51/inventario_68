@@ -1,4 +1,4 @@
-<!-- {% load static %} -->
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -21,7 +21,7 @@
             <br>
 
             <form id="form-criar-projeto" method="POST" action="{% url 'criar_projeto' %}" enctype="multipart/form-data">
-                <!-- {% csrf_token %} -->
+                {% csrf_token %}
 
 
                 <section class="secao">
@@ -78,30 +78,19 @@
                 <!-- Título -->
                 <section class="secao">
                     <h2 class="secao-titulo"><span class="secao-num">2</span> Nome do projeto</h2>
-                    <input class="campo" id="nome" type="text" name="nome" maxlength="55"
+                    <input class="campo" id="nome" type="text" name="nome"
                         placeholder="Ex.: Sensor de temperatura com Arduino">
-                </section>
-
-                <!-- Colaboradores -->
-                <section class="secao">
-                    <h2 class="secao-titulo"><span class="secao-num">3</span> Colaboradores</h2>
-
-                    <div class="ac">
-                        <input class="campo" id="colab-nome" type="text" maxlength="60" autocomplete="off"
-                            placeholder="Buscar colaboradores por nome ou e-mail…" aria-label="Buscar colaborador">
-                    </div>
-
-                    <ul class="colaboradores" id="colaboradores">
-                        <li class="colaborador colaborador--fixo">
-                            <span class="avatar">LE</span>
-                            <span class="colaborador-nome">Leo (você)</span>
-                        </li>
-                    </ul>
                 </section>
 
                 <!-- Componentes -->
                 <section class="secao">
                     <h2 class="secao-titulo"><span class="secao-num">4</span> Componentes e quantidades</h2>
+
+                    {% for relacao in itens_projeto %}
+                        <p>{{ relacao.item.nome }}</p>
+                        <input type="number" name="quantidade" value="{{ relacao.quantidade}}">
+                        <input type="hidden" name="item_id" value="{{ relacao.item.id }}">
+                    {% endfor %}
 
                     <div class="componentes-cabecalho">
                         <span class="componente-texto">Componente</span>

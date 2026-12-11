@@ -21,7 +21,7 @@ Qualquer usuário não logado deve ser redirecionado para essa página ao tentar
                 <h2>Criar Conta</h2>
 
                 <form method="POST" action="{% url 'criar_conta' %}">
-                    <!--{% csrf_token %}-->
+                    {% csrf_token %}
 
                     <div class="user-senha">
                         <i class="fa-solid fa-circle-user icone-user"></i>

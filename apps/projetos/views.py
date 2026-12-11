@@ -16,15 +16,32 @@ def criar_projeto(request):
 
             item_ids = request.POST.getlist("item_id")
             quantidades = request.POST.getlist("quantidade")
+
+            if len(item_ids) != len(quantidades):
+                messages.error(request, "Dados dos itens inválidos.")
+                return redirect("criar_projeto")
+
             itens_selecionados = []
 
             for id_item, quantidade in zip(item_ids, quantidades):
 
                 item = get_object_or_404(Item, id=id_item)
-                quantidade = int(quantidade)
+                try:
+                    quantidade = int(quantidade)
+                except ValueError:
+                    messages.error(request, "Quantidade inválida.")
+                    return redirect("criar_projeto")
 
                 if quantidade <= 0:
                     messages.error(request, "Quantidade inválida")
+                    return redirect("criar_projeto")
+                
+                if item.quantidade_disponivel < quantidade:
+                    messages.error(request, f"quantidade de {item.nome} maior do que a disponível")
+                    return redirect("criar_projeto")
+                
+                if any(item_selecionado.id == item.id for item_selecionado, _ in itens_selecionados):
+                    messages.error(request, "Itens repetidos")
                     return redirect("criar_projeto")
                 
                 itens_selecionados.append((item, quantidade))
@@ -36,17 +53,11 @@ def criar_projeto(request):
                 projeto.save()
 
                 for item, quantidade in itens_selecionados:
-
-                    if item.quantidade_disponivel < quantidade:
-                        messages.error(request, f"quantidade de {item.nome} maior do que a disponível")
-                        return redirect("criar_projeto")
-
-                    else:
-                        ProjetoItem.objects.create(
-                            projeto=projeto,
-                            item=item,
-                            quantidade=quantidade
-                        )
+                    ProjetoItem.objects.create(
+                        projeto=projeto,
+                        item=item,
+                        quantidade=quantidade
+                    )
 
             messages.success(request, "Projeto criado com sucesso")
 
@@ -69,46 +80,63 @@ def editar_projeto(request, id_projeto):
             if form.is_valid():
                 item_ids = request.POST.getlist("item_id")
                 quantidades = request.POST.getlist("quantidade")
+
+                if len(item_ids) != len(quantidades):
+                    messages.error(request, "Dados dos itens inválidos.")
+                    return redirect("criar_projeto")
+
                 itens_selecionados = []
 
                 for id_item, quantidade in zip(item_ids, quantidades):
 
                     item = get_object_or_404(Item, id=id_item)
-                    quantidade = int(quantidade)
-
+                    try:
+                        quantidade = int(quantidade)
+                    except ValueError:
+                        messages.error(request, "Quantidade inválida.")
+                        return redirect("criar_projeto")
+                    
                     if quantidade <= 0:
                         messages.error(request, "Quantidade inválida")
                         return redirect("criar_projeto")
-                
+                    
+                    quantidade_atual = ProjetoItem.objects.filter(projeto=projeto,item=item).values_list("quantidade", flat=True).first() or 0
+
+                    if item.quantidade_disponivel < quantidade - quantidade_atual:
+                        messages.error(request, f"quantidade de {item.nome} maior do que a disponível")
+                        return redirect("criar_projeto")
+                    
+                    if any(item_selecionado.id == item.id for item_selecionado, _ in itens_selecionados):
+                        messages.error(request, "Itens repetidos")
+                        return redirect("criar_projeto")
+                    
                     itens_selecionados.append((item, quantidade))
 
                 with transaction.atomic():
 
-                    form.save()
+                    projeto.save()
+
+                    ProjetoItem.objects.filter(projeto=projeto).delete()
 
                     for item, quantidade in itens_selecionados:
+                        ProjetoItem.objects.create(
+                            projeto=projeto,
+                            item=item,
+                            quantidade=quantidade
+                        )
 
-                        if item.quantidade_disponivel < quantidade:
-                            messages.error(request, f"quantidade de {item.nome} maior do que a disponível")
-                            return redirect("criar_projeto")
-
-                        else:
-                            ProjetoItem.objects.create(
-                                projeto=projeto,
-                                item=item,
-                                quantidade=quantidade
-                            )
-
-                messages.success(request, "Projeto criado com sucesso")
+                messages.success(request, "Projeto atualizado com sucesso")
 
             else:
-                messages.error(request, "Falha ao criar projeto")
+                messages.error(request, "Falha ao atualizar projeto")
 
             return redirect("criar_projeto")
 
         else:
             form = CriarProjeto(instance=projeto)
-            return render(request, "criar_projeto.html", {"form": form, "editar": True})
+            itens_projeto = ProjetoItem.objects.filter(projeto=projeto).select_related("item")
+            return render(request, "criar_projeto.html", {"form": form, "editar": True, "itens_projeto": itens_projeto})
+
     else:
         messages.error(request, "Você não possuí permissão para executar esta ação")
         return redirect("home")
