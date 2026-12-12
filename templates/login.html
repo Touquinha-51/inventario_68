@@ -1,11 +1,12 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Inventário 68</title>
+    <title>Login</title>
     <link rel="stylesheet" href="{% static 'css/login.css' %}">
     <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
@@ -24,9 +25,9 @@
             <h2>Login</h2>
 
             {% if messages %}
-                {% for message in messages %}
-                    <p class="msg-erro-campos" style="margin-bottom: 10px; text-align: center;">{{ message }}</p>
-                {% endfor %}
+            {% for message in messages %}
+            <p class="msg-erro-campos" style="margin-bottom: 10px; text-align: center;">{{ message }}</p>
+            {% endfor %}
             {% endif %}
 
             <form method="POST" action="{% url 'login' %}">
@@ -42,8 +43,10 @@
                 <div class="user-senha">
                     <i class="fa-solid fa-key icone-senha"></i>
                     <br>
-                    <input type="password" placeholder="Senha" name="password" class="escrever-user-senha" id="senha" required>
-                    <i class="fa-solid fa-eye icone-olho" id="olho-senha" onclick="mostrarSenha('senha', 'olho-senha')"></i>
+                    <input type="password" placeholder="Senha" name="password" class="escrever-user-senha" id="senha"
+                        required>
+                    <i class="fa-solid fa-eye icone-olho" id="olho-senha"
+                        onclick="mostrarSenha('senha', 'olho-senha')"></i>
                     <small class="msg-erro-campos">{{ form.password.errors.0 }}</small>
                 </div>
 
@@ -51,7 +54,8 @@
                 <button class="login-btn" type="submit">Entrar</button>
 
                 <div>
-                    <p>Não possui uma conta? <a class="link-registrar-logar" href="{% url 'criar_conta' %}">Registre-se</a></p>
+                    <p>Não possui uma conta? <a class="link-registrar-logar"
+                            href="{% url 'criar_conta' %}">Registre-se</a></p>
                 </div>
             </form>
         </div>
@@ -61,4 +65,5 @@
     <script src="{% static 'js/alertas.js' %}"></script>
     <script src="{% static 'js/esconder-senha.js' %}"></script>
 </body>
+
 </html>

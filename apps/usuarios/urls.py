@@ -11,6 +11,6 @@ urlpatterns = [
     path("logout/", views.funcao_logout, name="logout"),
     path("mudar_nome/", views.mudar_nome, name="mudar_nome"),
     path("mudar_senha/", views.mudar_senha, name="mudar_senha"),
-    path("mudar_email/", views.mudar_email, name="mudar_nome"),
+    path("mudar_email/", views.mudar_email, name="mudar_email"),
     path("confirmar_novo_email", views.confirmar_novo_email, name="confirmar_novo_email")
 ]
