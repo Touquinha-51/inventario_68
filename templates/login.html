@@ -1,56 +1,64 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Login</title>
-        <link rel="stylesheet" href="../static/css/login.css">
-        <link rel="icon" href="../static/img/favicon.ico" type="image/x-icon">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Inventário 68</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
 
-<!--Aqui o usuário irá fazer login com seu email e senha.
-Caso não tenha uma conta, poderá criar uma clicando no botão "Criar Conta".
-Qualquer usuário não logado deve ser redirecionado para essa página ao tentar acessar qualquer área do site-->
+<body>
+    <div class="container">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'img/logo-inv68-branco.png' %}" alt="Logo do Inventário 68" class="logo-inv68">
+        </a>
 
-    <body>
-        <div class="container">
-            <img src="../static/img/logo-inv68-branco.png" alt="Logo do Inventário 68" class="logo-inv68"> 
-            <div class="login-quadrado"> <br>
-                <h2>Login</h2>
+        <div class="login-quadrado">
+            <br>
+            <h2>Login</h2>
 
-                <form method="POST" action="{% url 'login' %}">
-                    {% csrf_token %}
-                    <div class="user-senha">
-                        <i class="fa-solid fa-envelope icone-email"></i>
-                        <br>
-                        <input type="text" placeholder="Email" name="email" class="escrever-user-senha" required>
-                        <small class="msg-erro-campos"></small>
-                    </div>
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="msg-erro-campos" style="margin-bottom: 10px; text-align: center;">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
 
-                    <div class="user-senha">
-                        <i class="fa-solid fa-key icone-senha"></i>
-                        <br>
-                        <input type="password" placeholder="Senha" name="password" class="escrever-user-senha" id="senha" required>
-                        <i class="fa-solid fa-eye icone-olho" id="olho-senha" onclick="mostrarSenha('senha', 'olho-senha')"></i>
-                        <small class="msg-erro-campos"></small>
-                    </div>
-                    
-                    <input type="hidden" name="next" value="{{ request.GET.next }}">
-                    <button class="login-btn" type="submit">Entrar</button>
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+                <div class="user-senha">
+                    <i class="fa-solid fa-envelope icone-email"></i>
+                    <br>
+                    <input type="email" placeholder="Email" name="email" class="escrever-user-senha"
+                        value="{{ form.email.value|default:'' }}" required>
+                    <small class="msg-erro-campos">{{ form.email.errors.0 }}</small>
+                </div>
 
-                    <div>
-                        <p>Não possui uma conta? <a class="link-registrar-logar" href="{% url 'criar_conta' %}">Registre-se</a></p>
-                    </div>
-                    
-                </form>
+                <div class="user-senha">
+                    <i class="fa-solid fa-key icone-senha"></i>
+                    <br>
+                    <input type="password" placeholder="Senha" name="password" class="escrever-user-senha" id="senha" required>
+                    <i class="fa-solid fa-eye icone-olho" id="olho-senha" onclick="mostrarSenha('senha', 'olho-senha')"></i>
+                    <small class="msg-erro-campos">{{ form.password.errors.0 }}</small>
+                </div>
 
-            </div>
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+                <button class="login-btn" type="submit">Entrar</button>
 
+                <div>
+                    <p>Não possui uma conta? <a class="link-registrar-logar" href="{% url 'criar_conta' %}">Registre-se</a></p>
+                </div>
+            </form>
         </div>
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-        <script src="../static/js/alertas.js"></script>
-        <script src="../static/js/esconder-senha.js"></script>
-    </body>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{% static 'js/alertas.js' %}"></script>
+    <script src="{% static 'js/esconder-senha.js' %}"></script>
+</body>
 </html>
