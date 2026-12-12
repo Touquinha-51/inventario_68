@@ -6,7 +6,14 @@ from .models import Projeto, ProjetoItem
 from .forms import CriarProjeto
 from apps.itens.models import Item
 
-
+def projetos(request):
+    projetos = Projeto.objects.all() # mesmo o usuario não estando logado, ele vai ter acesso aos projetos
+    if request.user.is_authenticated:
+        meus_projetos = request.user.projeto_set.all()
+        return render(request, "projetos.html", {"projetos": projetos, "meus_projetos": meus_projetos}) # quando logado, a view consegue identificar os projetos do usuário e exibí-los
+    else:
+        return render(request, "projetos.html", {"projetos": projetos}) # quando não logado, a view exibe todos os projetos
+    return render(request, "projetos.html")
 
 @login_required
 def criar_projeto(request):
@@ -14,7 +21,7 @@ def criar_projeto(request):
         form = CriarProjeto(request.POST, request.FILES)
         if form.is_valid():
 
-            item_ids = request.POST.getlist("item_id")
+            item_ids = request.POST.getlist("id_item")
             quantidades = request.POST.getlist("quantidade")
 
             if len(item_ids) != len(quantidades):
@@ -78,7 +85,7 @@ def editar_projeto(request, id_projeto):
         if request.method =="POST":
             form = CriarProjeto(request.POST, request.FILES, instance=projeto)
             if form.is_valid():
-                item_ids = request.POST.getlist("item_id")
+                item_ids = request.POST.getlist("id_tem")
                 quantidades = request.POST.getlist("quantidade")
 
                 if len(item_ids) != len(quantidades):
