@@ -190,7 +190,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # E-MAIL
 # ==================================================
 
-EMAIL_BACKEND = "gmailapi_backend.service.GmailApiBackend"
+EMAIL_BACKEND = "gmailapi_backend.mail.GmailBackend"
 GMAIL_API_CLIENT_ID = os.environ.get("GMAIL_API_CLIENT_ID")
 GMAIL_API_CLIENT_SECRET = os.environ.get("GMAIL_API_CLIENT_SECRET")
 GMAIL_API_REFRESH_TOKEN = os.environ.get("GMAIL_API_REFRESH_TOKEN")
