@@ -168,7 +168,7 @@ input[type="number"] {
 }
 
 /* Colaboradores */
-.colaboradores {
+/* .colaboradores {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -211,7 +211,7 @@ input[type="number"] {
 .colaborador--add .avatar {
     background: #0B6BFF;
     color: #0F172A;
-}
+} */
 
 /* Componentes e quantidades */
 .componentes {
@@ -272,9 +272,9 @@ input[type="number"] {
         grid-template-columns: 1fr 70px 38px;
     }
 
-    .colab-add {
+    /* .colab-add {
         flex-direction: column;
-    }
+    } */
 }
 
 
@@ -334,7 +334,7 @@ input[type="number"] {
 }
 
 /* Colaboradores */
-.colab-add {
+/* .colab-add {
     display: flex;
     gap: 8px;
     margin-bottom: 12px;
@@ -355,7 +355,7 @@ input[type="number"] {
 
 .colaborador-remover:hover {
     color: #b91c1c;
-}
+} */
 
 /* Componentes */
 .botao-icone {
@@ -495,7 +495,7 @@ input[type="number"] {
 }
 
 /* avatar maior dentro da lista + foto de perfil */
-.ac__linha {
+/* .ac__linha {
     font-size: 0.85rem;
 }
 
@@ -514,9 +514,9 @@ input[type="number"] {
     height: 100%;
     object-fit: cover;
     display: block;
-}
+} */
 
 /* espaço entre o campo de busca e os chips de colaboradores */
-.ac+.colaboradores {
+/* .ac+.colaboradores {
     margin-top: 12px;
-}
+} */

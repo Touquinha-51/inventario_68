@@ -1,4 +1,4 @@
-<!-- {% load static %} -->
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -7,8 +7,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Criar Projeto</title>
-    <link rel="stylesheet" href="../static/css/criar-proj.css">
-    <link rel="icon" href="../static/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'css/criar-proj.css' %}">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
 </head>
 
 <body>
@@ -21,8 +21,7 @@
             <br>
 
             <form id="form-criar-projeto" method="POST" action="{% url 'criar_projeto' %}" enctype="multipart/form-data">
-                <!-- {% csrf_token %} -->
-
+                {% csrf_token %}
 
                 <section class="secao">
                     <h2 class="secao-titulo">
@@ -82,23 +81,6 @@
                         placeholder="Ex.: Sensor de temperatura com Arduino">
                 </section>
 
-                <!-- Colaboradores -->
-                <section class="secao">
-                    <h2 class="secao-titulo"><span class="secao-num">3</span> Colaboradores</h2>
-
-                    <div class="ac">
-                        <input class="campo" id="colab-nome" type="text" maxlength="60" autocomplete="off"
-                            placeholder="Buscar colaboradores por nome ou e-mail…" aria-label="Buscar colaborador">
-                    </div>
-
-                    <ul class="colaboradores" id="colaboradores">
-                        <li class="colaborador colaborador--fixo">
-                            <span class="avatar">LE</span>
-                            <span class="colaborador-nome">Leo (você)</span>
-                        </li>
-                    </ul>
-                </section>
-
                 <!-- Componentes -->
                 <section class="secao">
                     <h2 class="secao-titulo"><span class="secao-num">4</span> Componentes e quantidades</h2>
@@ -134,7 +116,7 @@
     </template>
 
     </div>
-    <script src="../static/js/criar-projeto.js"></script>
+    <script src="{% static 'js/criar-projeto.js' %}"></script>
 </body>
 
 </html>

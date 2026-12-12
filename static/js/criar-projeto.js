@@ -24,7 +24,7 @@
    * banco, via fetch() para uma view do Django (veja buscarUsuarios e
    * buscarComponentes mais abaixo, onde está indicado o que trocar).
    * ==================================================================== */
-  const USUARIOS = [
+  /* const USUARIOS = [
     { id: 11, nome: "Ana Beatriz Lima",       email: "ana.lima@exemplo.com" },
     { id: 12, nome: "Bruno Henrique Costa",   email: "bruno.costa@exemplo.com" },
     { id: 13, nome: "Camila Ferreira Rocha",  email: "camila.rocha@exemplo.com" },
@@ -39,7 +39,7 @@
     { id: 22, nome: "Maria Clara Santos",     email: "maria.santos@exemplo.com" },
     { id: 23, nome: "Rafael Nogueira Lopes",  email: "rafael.lopes@exemplo.com" },
     { id: 24, nome: "Tainá Oliveira Reis",    email: "taina.reis@exemplo.com" },
-  ];
+  ]; */
 
   const CATALOGO = [
     { id: 1,  nome: "Resistor 220 Ω",              tipo: "Resistor" },
@@ -95,19 +95,19 @@
     return fragmento;
   }
 
-  function iniciais(nome) {
+  /* function iniciais(nome) {
     const partes = nome.trim().split(/\s+/);
     const letras =
       partes.length > 1
         ? partes[0][0] + partes[partes.length - 1][0]
         : nome.trim().slice(0, 2);
     return letras.toUpperCase();
-  }
+  } */
 
   // Bolinha do usuário: foto (se existir) ou iniciais com cor fixa por id.
-  const CORES_AVATAR = ["#2552c9", "#0d9488", "#b45309", "#7c3aed", "#be123c", "#0369a1"];
+  /* const CORES_AVATAR = ["#2552c9", "#0d9488", "#b45309", "#7c3aed", "#be123c", "#0369a1"]; */ 
 
-  function criarAvatar(usuario) {
+/* function criarAvatar(usuario) {
     const avatar = document.createElement("span");
     avatar.className = "avatar";
     if (usuario.foto) {
@@ -120,7 +120,7 @@
       avatar.style.background = CORES_AVATAR[usuario.id % CORES_AVATAR.length];
     }
     return avatar;
-  }
+  } */ 
 
   /* ====================================================================
    * C) AUTOCOMPLETE (componente genérico, usado em 2 lugares)
@@ -360,13 +360,13 @@
    * nome OU e-mail ao digitar. Escolher um usuário cria um chip com um
    * <input hidden name="colaboradores" value="<id do usuário>">.
    * ==================================================================== */
-  function iniciarColaboradores() {
+  /* function iniciarColaboradores() {
     const campo = document.getElementById("colab-nome");
     const chips = document.getElementById("colaboradores");
 
     function jaSelecionado(id) {
       return Boolean(chips.querySelector(`.colaborador[data-id="${id}"]`));
-    }
+    } */
 
     /* --- FONTE DE DADOS ---------------------------------------------
      * Versão de exemplo: filtra o array USUARIOS.
@@ -376,7 +376,7 @@
      *   const dados = await resposta.json();
      *   return dados.resultados.filter((u) => !jaSelecionado(u.id));
      * ----------------------------------------------------------------- */
-    async function buscarUsuarios(termo) {
+    /* async function buscarUsuarios(termo) {
       const busca = normalizar(termo);
       return USUARIOS.filter(
         (u) =>
@@ -437,7 +437,7 @@
       renderItem: renderUsuario,
       aoEscolher: adicionar,
     });
-  }
+  } */
 
   /* ====================================================================
    * D3) COMPONENTES
@@ -620,7 +620,7 @@
   }
 
   iniciarImagens();
-  iniciarColaboradores();
+  /* iniciarColaboradores(); */
   iniciarComponentes();
   iniciarEnvio();
 })();
