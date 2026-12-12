@@ -1,5 +1,6 @@
 # Ambientes Virtuais (Dependências locais)
 venv/
+staticfiles/
 
 # Arquivos compilados do Python
 __pycache__/
