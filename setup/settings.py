@@ -194,4 +194,4 @@ EMAIL_BACKEND = "gmailapi_backend.mail.GmailBackend"
 GMAIL_API_CLIENT_ID = os.environ.get("GMAIL_API_CLIENT_ID")
 GMAIL_API_CLIENT_SECRET = os.environ.get("GMAIL_API_CLIENT_SECRET")
 GMAIL_API_REFRESH_TOKEN = os.environ.get("GMAIL_API_REFRESH_TOKEN")
-DEFAULT_FROM_EMAIL = "natan.jacome@escolar.ifrn.edu.br"
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL")
