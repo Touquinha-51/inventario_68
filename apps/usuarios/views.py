@@ -6,7 +6,7 @@ import secrets
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth import login, logout, authenticate, update_session_auth_hash
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib import messages
 from django.core.mail import send_mail
@@ -216,7 +216,7 @@ def reenviar_codigo(request):
 @login_required
 def perfil(request):
     form_nome = UsuarioMudarNomeForm(instance=request.user)
-    form_senha = PasswordChangeForm(instance=request.user)
+    form_senha = PasswordChangeForm(user=request.user)
     form_email = UsuarioMudarEmailForm(instance=request.user)
     return render(request, "perfil.html", {
         "form_nome": form_nome,
@@ -236,9 +236,10 @@ def mudar_nome(request):
 @login_required
 def mudar_senha(request):
     if request.method == "POST":
-        form = PasswordChangeForm(request.POST, instance=request.user)
+        form = PasswordChangeForm(user=request.user, data=request.POST)
         if form.is_valid():
-            form.save()
+            usuario = form.save()
+            update_session_auth_hash(request, usuario)
             messages.success(request, "senha alterada")
     return redirect("perfil")
 

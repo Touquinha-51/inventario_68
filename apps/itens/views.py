@@ -22,7 +22,7 @@ def criar_item(request):
 
     else:
         form = CriarItem()
-    return render(request, "criar_item.html", {"form": form, "editar": False})
+    return render(request, "inventario.html", {"form": form, "editar": False})
     
 
 @admin_required
@@ -39,7 +39,7 @@ def editar_item(request, id_item):
 
     else:
         form = CriarItem(instance=item)
-    return render(request, "criar_item.html", {"form": form, "editar": True})
+    return render(request, "inventario.html", {"form": form, "editar": True})
 
 @admin_required
 def excluir_item(request, id_item):
