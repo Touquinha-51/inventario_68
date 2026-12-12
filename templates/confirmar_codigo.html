@@ -1,39 +1,56 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <link rel="stylesheet" href="../static/css/confirmar_cod.css">
-      <title>Confirmação de Conta</title>
-      <link rel="icon" href="../static/img/favicon.ico" type="image/x-icon">
-    </head>
 
-<!-- Aqui o usuário irá inserir o código de verificação da conta na hora de criá-la -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/confirmar_cod.css' %}">
+    <title>Confirmação de Conta</title>
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
+</head>
 
-    <body>
-        <div class="container">
-            <img src="../static/img/logo-inv68-branco.png" alt="Logo do Inventário 68" class="logo-inv68"> 
-            <div class="login-quadrado"> <br>
-                <h2>Insira o código de confirmação</h2>
-                <p class="texto-cod-conf">O código de confirmação foi enviado para</p>
-                <p class="email-verif" id="email-verificacao"></p><br>
+<body>
+    <div class="container">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'img/logo-inv68-branco.png' %}" alt="Logo do Inventário 68" class="logo-inv68">
+        </a>
 
-                <form method="POST" action="{% url 'confirmar_codigo' %}">
-                    {% csrf_token %}
+        <div class="login-quadrado">
+            <br>
+            <h2>Insira o código de confirmação</h2>
+            <p class="texto-cod-conf">O código de confirmação foi enviado para</p>
+            <p class="email-verif" id="email-verificacao">
+                {{ request.session.novo_email|default:request.session.usuario_email }}
+            </p>
+            <br>
 
-                    <div class="cod-conf-num">
-                        <input type="text" name="codigo" class="escrever-cod-conf" maxlength="6" pattern="\d{6}" required>
-                    </div>
-                    <button class="confirmar-cod-btn" type="submit">Confirmar código</button>
-                </form>
+            {% if messages %}
+            {% for message in messages %}
+            <p style="margin-bottom: 12px; text-align: center; font-weight: 600;">{{ message }}</p>
+            {% endfor %}
+            {% endif %}
 
-                <form method="POST" action="{% url 'reenviar_codigo' %}">
-                    {% csrf_token %}
-                    
-                    <button class="reenviar-cod" type="submit">Reenviar código</button>
-                </form>
-            </div>
+            <form method="POST" action="">
+                {% csrf_token %}
+
+                <div class="cod-conf-num">
+                    <input type="text" name="codigo" class="escrever-cod-conf" maxlength="6" pattern="\d{6}"
+                        inputmode="numeric" autocomplete="one-time-code" required>
+                </div>
+                <button class="confirmar-cod-btn" type="submit">Confirmar código</button>
+            </form>
+
+            {% if request.session.usuario_email %}
+            <form method="POST" action="{% url 'reenviar_codigo' %}">
+                {% csrf_token %}
+                <button class="reenviar-cod" type="submit">Reenviar código</button>
+            </form>
+            {% endif %}
         </div>
-        <script src="../static/js/cod-conf.js"></script>
-    </body>
+    </div>
+
+    <script src="{% static 'js/cod-conf.js' %}"></script>
+</body>
+
 </html>
