@@ -15,9 +15,4 @@ class Migration(migrations.Migration):
             name='verificado',
             field=models.BooleanField(default=False),
         ),
-        migrations.AlterField(
-            model_name='usuario',
-            name='email',
-            field=models.EmailField(max_length=254, primary_key=True, serialize=False),
-        ),
     ]

@@ -21,8 +21,7 @@ class RegistroForm(UserCreationForm):
     # validações
     def clean_email(self):
         email = self.cleaned_data.get('email')
-        dominio_permitido = "ifrn.edu.br"
-        if dominio_permitido not in email.split("@")[1]:
+        if not email.endswith("ifrn.edu.br"):
             raise ValidationError("Use um e-mail institucional (domínio: ifrn.edu.br).")
 
         # Verifica se o e-mail já existe, mas ignora o e-mail do próprio usuário atual
