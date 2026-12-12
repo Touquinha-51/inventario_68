@@ -1,32 +1,39 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projetos</title>
-    <link rel="stylesheet" href="../static/css/projetos.css">
-    <link rel="icon" href="../static/img/favicon.ico" type="image/x-icon">
+    <title>Projetos - Inventário 68</title>
+    <link rel="stylesheet" href="{% static 'css/projetos.css' %}">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
 </head>
 
 <body>
     <div class="pagina">
         <nav class="navbar">
-            <a href="./home.html">
-                <img src="../static/img/logo-inv-branco.png" alt="Logo do Inventário 68" class="logo_inv68">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'img/logo-inv-branco.png' %}" alt="Logo do Inventário 68" class="logo_inv68">
             </a>
-
 
             <ul class="links-nav">
-                <li><a href="./inventario.html">Componentes</a></li>
-                <li><a href="./projetos.html">Projetos</a></li>
-                <li><a href="./criar_projeto.html">+ Criar</a></li>
-                <!--<li><img src="#" alt="criar projeto"></li>-->
+                <li><a href="{% url 'inventario' %}">Componentes</a></li>
+                <li><a href="#">Projetos</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'criar_projeto' %}">+ Criar</a></li>
+                {% endif %}
             </ul>
 
-            <a href="./perfil.html">
-                <img src="../static/img/usuario_botao.png" alt="Botão de usuário" class="usuario-botao">
-            </a>
+            <div class="area-auth-nav">
+                {% if user.is_authenticated %}
+                <a href="{% url 'perfil' %}" title="Meu Perfil ({{ user.nome }})">
+                    <img src="{% static 'img/usuario_botao.png' %}" alt="Botão de usuário" class="usuario-botao">
+                </a>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn-login-nav">Entrar</a>
+                {% endif %}
+            </div>
         </nav>
 
         <main class="container-projetos">
@@ -37,118 +44,124 @@
                     <h2>Projetos do Laboratório</h2>
                     <p>Acompanhe seus desenvolvimentos e explore o que outros alunos estão construindo.</p>
                 </div>
-                <a href="./criar_projeto.html" class="btn-criar-projeto apenas-logado">+ Novo Projeto</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'criar_projeto' %}" class="btn-criar-projeto">+ Novo Projeto</a>
+                {% endif %}
             </div>
 
+            {% if user.is_authenticated %}
             <!-- SEÇÃO 1: Projetos do próprio usuário -->
-            <section class="secao-projetos secao-apenas-usuario" style="display: none;">
+            <section class="secao-projetos">
                 <div class="titulo-secao">
                     <h3>Meus Projetos</h3>
-                    <span class="contador-badge">1</span>
+                    <span class="contador-badge">{{ meus_projetos|length }}</span>
                 </div>
 
                 <div class="grade-projetos">
-                    <!-- Card Exemplo do Usuário -->
+                    {% for projeto in meus_projetos %}
                     <article class="card-projeto destaque-meu">
                         <div class="card-topo">
                             <span class="badge-autor">Seu projeto</span>
+                            {% if projeto.ativo %}
                             <span class="status andamento">Em andamento</span>
+                            {% else %}
+                            <span class="status concluido">Concluído</span>
+                            {% endif %}
                         </div>
-                        <h4>Estação Meteorológica IoT</h4>
-                        <p class="descricao">Monitoramento de temperatura e umidade do laboratório com envio de dados
-                            via Wi-Fi.</p>
+
+                        <h4>{{ projeto.nome }}</h4>
+                        <p class="descricao">{{ projeto.descricao }}</p>
+
                         <div class="componentes-usados">
-                            <span class="tag-comp">ESP32</span>
-                            <span class="tag-comp">Sensor DHT22</span>
-                            <span class="tag-comp">Protoboard</span>
+                            {% for pi in projeto.projetoitem_set.all %}
+                            <span class="tag-comp">{{ pi.quantidade }}x {{ pi.item.nome }}</span>
+                            {% empty %}
+                            <span class="tag-comp">Sem componentes vinculados</span>
+                            {% endfor %}
                         </div>
+
                         <div class="card-rodape">
-                            <span class="data">Atualizado hoje</span>
-                            <a href="#" class="link-detalhes">Gerenciar →</a>
+                            <span class="data">Criado em {{ projeto.criado_em|date:"d/m/Y" }}</span>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <a href="{% url 'editar_projeto' projeto.id %}" class="link-detalhes">Gerenciar →</a>
+                                <form method="POST" action="{% url 'excluir_projeto' projeto.id %}"
+                                    style="display: inline;"
+                                    onsubmit="return confirm('Deseja excluir seu projeto &quot;{{ projeto.nome }}&quot;?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-admin-remover-proj">Excluir</button>
+                                </form>
+                            </div>
                         </div>
                     </article>
+                    {% empty %}
+                    <div class="estado-vazio">
+                        <p>Você ainda não criou nenhum projeto.</p>
+                        <a href="{% url 'criar_projeto' %}" class="btn-secundario">Criar meu primeiro projeto</a>
+                    </div>
+                    {% endfor %}
                 </div>
             </section>
 
             <hr class="divisor">
-
-            <!-- Barra de moderação visível apenas para Admin -->
-            <div class="acoes-admin-projeto apenas-admin">
-                <button type="button" class="btn-admin-remover-proj" onclick="this.closest('.card-projeto').remove()">
-                    Remover Projeto
-                </button>
-                <button type="button" class="btn-admin-banir-user"
-                    onclick="alert('Usuário e seus projetos foram removidos.')">
-                    Remover Usuário
-                </button>
-            </div>
+            {% endif %}
 
             <!-- SEÇÃO 2: Projetos de outros alunos -->
             <section class="secao-projetos">
                 <div class="titulo-secao">
                     <h3>Projetos de Outros Alunos</h3>
-                    <span class="contador-badge">2</span>
+                    <span class="contador-badge">{{ projetos_alunos|length }}</span>
                 </div>
 
                 <div class="grade-projetos">
-                    <!-- Card Aluno 1 -->
-                    <article class="card-projeto" data-autor="Mariana Silva">
+                    {% for projeto in projetos_alunos %}
+                    <article class="card-projeto">
                         <div class="card-topo">
-                            <span class="autor">Por <strong>Mariana Silva</strong></span>
-                            <span class="status concluido">Concluído</span>
-                        </div>
-                        <h4>Braço Robótico 4 Eixos</h4>
-                        <p class="descricao">Controle de precisão com servo motores e potenciômetros para triagem de
-                            peças.</p>
-                        <div class="componentes-usados">
-                            <span class="tag-comp">Arduino Uno R3</span>
-                            <span class="tag-comp">4x Servo SG90</span>
-                            <span class="tag-comp">Fonte 5V</span>
-                        </div>
-                        <div class="card-rodape">
-                            <span class="data">10/12/2026</span>
-                            <a href="#" class="link-detalhes">Ver projeto →</a>
-                        </div>
-
-                        <!-- Barra exclusiva do Admin -->
-                        <div class="acoes-admin-projeto apenas-admin">
-                            <button type="button" class="btn-admin-remover-proj">Remover Projeto</button>
-                            <button type="button" class="btn-admin-banir-user">Remover Usuário</button>
-                        </div>
-                    </article>
-
-                    <!-- Card Aluno 2 -->
-                    <article class="card-projeto" data-autor="Lucas Andrade">
-                        <div class="card-topo">
-                            <span class="autor">Por <strong>Lucas Andrade</strong></span>
+                            <span class="autor">Por <strong>{{ projeto.usuario.nome }}</strong></span>
+                            {% if projeto.ativo %}
                             <span class="status andamento">Em andamento</span>
-                        </div>
-                        <h4>Sensor de Estacionamento</h4>
-                        <p class="descricao">Alerta sonoro e visual progressivo conforme a aproximação de obstáculos.
-                        </p>
-                        <div class="componentes-usados">
-                            <span class="tag-comp">Ultrassônico HC-SR04</span>
-                            <span class="tag-comp">Buzzer</span>
-                            <span class="tag-comp">LED RGB</span>
-                        </div>
-                        <div class="card-rodape">
-                            <span class="data">08/12/2026</span>
-                            <a href="#" class="link-detalhes">Ver projeto →</a>
+                            {% else %}
+                            <span class="status concluido">Concluído</span>
+                            {% endif %}
                         </div>
 
-                        <!-- Barra exclusiva do Admin -->
-                        <div class="acoes-admin-projeto apenas-admin">
-                            <button type="button" class="btn-admin-remover-proj">Remover Projeto</button>
-                            <button type="button" class="btn-admin-banir-user">Remover Usuário</button>
+                        <h4>{{ projeto.nome }}</h4>
+                        <p class="descricao">{{ projeto.descricao }}</p>
+
+                        <div class="componentes-usados">
+                            {% for pi in projeto.projetoitem_set.all %}
+                            <span class="tag-comp">{{ pi.quantidade }}x {{ pi.item.nome }}</span>
+                            {% empty %}
+                            <span class="tag-comp">Sem componentes vinculados</span>
+                            {% endfor %}
                         </div>
+
+                        <div class="card-rodape">
+                            <span class="data">{{ projeto.criado_em|date:"d/m/Y" }}</span>
+                            {% if user.is_authenticated and user.is_admin_user %}
+                            <a href="{% url 'editar_projeto' projeto.id %}" class="link-detalhes">Editar →</a>
+                            {% endif %}
+                        </div>
+
+                        {% if user.is_authenticated and user.is_admin_user %}
+                        <div class="acoes-admin-projeto"
+                            style="display: flex; gap: 8px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed #475569;">
+                            <form method="POST" action="{% url 'excluir_projeto' projeto.id %}" style="flex: 1;"
+                                onsubmit="return confirm('Remover o projeto &quot;{{ projeto.nome }}&quot;?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-admin-remover-proj" style="width: 100%;">
+                                    Remover Projeto
+                                </button>
+                            </form>
+                        </div>
+                        {% endif %}
                     </article>
+                    {% empty %}
+                    <p style="color: #94a3b8;">Nenhum projeto público encontrado.</p>
+                    {% endfor %}
                 </div>
             </section>
-
         </main>
-
     </div>
-    <script src="../static/js/remover_usuario_proj.js"></script>
 </body>
 
 </html>

@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -5,57 +6,83 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Início</title>
-    <link rel="stylesheet" href="../static/css/home.css">
-    <link rel="icon" href="../static/img/favicon.ico" type="image/x-icon">
+    <title>Início - Inventário 68</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
 </head>
 
-<body class="role-usuario">
+<body>
     <div class="homepage">
         <nav class="navbar">
-            <img href="./home.html" src="../static/img/logo-inv-branco.png" alt="Logo do Inventário 68"
-                class="logo_inv68">
-
+            <a href="{% url 'home' %}">
+                <img src="{% static 'img/logo-inv-branco.png' %}" alt="Logo do Inventário 68" class="logo_inv68">
+            </a>
 
             <ul class="links-nav">
-                <li><a href="./inventario.html">Componentes</a></li>
-                <li><a href="./projetos.html">Projetos</a></li>
-                <!-- Visível apenas para Usuário e Admin -->
-                <li class="apenas-logado"><a href="./criar_projeto.html">+ Criar</a></li>
-                <!--<li><img src="#" alt="criar projeto"></li>-->
+                <li><a href="{% url 'inventario' %}">Componentes</a></li>
+                <li><a href="#">Projetos</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'criar_projeto' %}">+ Criar</a></li>
+                {% endif %}
             </ul>
 
-            <!-- Visitante vê botão de Login; Logados veem ícone de Perfil -->
             <div class="area-auth-nav">
-                <a href="./login.html" class="btn-login-nav apenas-visitante">Entrar</a>
-                <a href="./perfil.html" class="apenas-logado">
-                    <img src="../static/img/usuario_botao.png" alt="Botão de usuário" class="usuario-botao">
+                {% if user.is_authenticated %}
+                <a href="{% url 'perfil' %}" title="Meu Perfil ({{ user.nome }})">
+                    <img src="{% static 'img/usuario_botao.png' %}" alt="Botão de usuário" class="usuario-botao">
                 </a>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn-login-nav">Entrar</a>
+                {% endif %}
             </div>
         </nav>
 
         <main class="container-home">
             <div class="cabecalho-home">
-                <h2 id="titulo-home-projetos">Meus Projetos</h2>
-                <a href="./projetos.html" class="btn-ver-todos">Ver todos os projetos →</a>
+                {% if user.is_authenticated and meus_projetos %}
+                <h2>Meus Projetos</h2>
+                {% else %}
+                <h2>Projetos em Destaque</h2>
+                {% endif %}
+
+                <!-- Substitua o # por {% url 'projetos' %} quando criar a rota de listagem -->
+                <a href="#" class="btn-ver-todos">Ver todos os projetos →</a>
             </div>
 
             <div class="cards_grade">
+                {% if user.is_authenticated and meus_projetos %}
+                {% for projeto in meus_projetos|slice:":2" %}
                 <div class="card">
-                    <img src="../static/img/proj1.png" class="imagem-proj" alt="Imagem de projeto">
-                    <div class="card_body">
-                        <p class="nome-proj">Estação Meteorológica IoT</p>
-                        <a href="./projetos.html" class="veja_mais">Veja mais</a>
-                    </div>
-                </div>
+                    {% if projeto.imagem %}
+                    <img src="{{ projeto.imagem.url }}" class="imagem-proj" alt="Imagem de {{ projeto.nome }}">
+                    {% else %}
+                    <img src="{% static 'img/proj1.png' %}" class="imagem-proj" alt="Imagem padrão do projeto">
+                    {% endif %}
 
-                <div class="card">
-                    <img src="../static/img/proj1.png" class="imagem-proj" alt="Imagem de projeto">
                     <div class="card_body">
-                        <p class="nome-proj">Braço Robótico 4 Eixos</p>
-                        <a href="./projetos.html" class="veja_mais">Veja mais</a>
+                        <p class="nome-proj">{{ projeto.nome }}</p>
+                        <a href="{% url 'editar_projeto' projeto.id %}" class="veja_mais">Gerenciar projeto</a>
                     </div>
                 </div>
+                {% endfor %}
+                {% else %}
+                {% for projeto in projetos|slice:":2" %}
+                <div class="card">
+                    {% if projeto.imagem %}
+                    <img src="{{ projeto.imagem.url }}" class="imagem-proj" alt="Imagem de {{ projeto.nome }}">
+                    {% else %}
+                    <img src="{% static 'img/proj1.png' %}" class="imagem-proj" alt="Imagem padrão do projeto">
+                    {% endif %}
+
+                    <div class="card_body">
+                        <p class="nome-proj">{{ projeto.nome }}</p>
+                        <a href="#" class="veja_mais">Veja mais</a>
+                    </div>
+                </div>
+                {% empty %}
+                <p style="color: #cbd5e1;">Nenhum projeto cadastrado ainda.</p>
+                {% endfor %}
+                {% endif %}
             </div>
         </main>
     </div>
