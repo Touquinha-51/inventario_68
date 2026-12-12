@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'gmailapi_backend',
 
     'cloudinary_storage',
     'cloudinary',
@@ -189,4 +190,8 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # E-MAIL
 # ==================================================
 
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_BACKEND = "gmailapi_backend.service.GmailApiBackend"
+GMAIL_API_CLIENT_ID = os.environ.get("GMAIL_API_CLIENT_ID")
+GMAIL_API_CLIENT_SECRET = os.environ.get("GMAIL_API_CLIENT_SECRET")
+GMAIL_API_REFRESH_TOKEN = os.environ.get("GMAIL_API_REFRESH_TOKEN")
+DEFAULT_FROM_EMAIL = "natan.jacome@escolar.ifrn.edu.br"
