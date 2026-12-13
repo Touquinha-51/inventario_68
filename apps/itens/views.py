@@ -3,6 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.http import JsonResponse
 from django.db.models import Q, Sum
+from django.db import models
 from django.db.models.functions import Coalesce
 from .models import Item
 from .forms import CriarItem
@@ -56,7 +57,7 @@ def criar_item(request):
 
     else:
         form = CriarItem()
-    return render(request, "inventario.html", {"form": form, "editar": False})
+    return render(request, "inventario.html", {"form": form})
     
 
 @admin_required
@@ -73,7 +74,7 @@ def editar_item(request, id_item):
 
     else:
         form = CriarItem(instance=item)
-    return render(request, "inventario.html", {"form": form, "editar": True})
+    return render(request, "inventario.html", {"form": form, "item": item})
 
 @admin_required
 def excluir_item(request, id_item):

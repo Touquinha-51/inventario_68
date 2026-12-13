@@ -78,6 +78,13 @@
                     data-disponivel="{{ item.quantidade_disponivel }}" data-total="{{ item.quantidade_total }}"
                     data-descricao="{{ item.descricao }}">
 
+                    
+                    {% if item.imagem %}
+                    <div>
+                        <img src="{{ item.imagem.url }}" alt="{{ item.nome }}">
+                    </div>
+                    {% endif %}
+
                     <div class="card-topo">
                         <span class="categoria">{{ item.tipo }}</span>
                     </div>
@@ -106,10 +113,11 @@
 
                         {% if item.quantidade_disponivel == 0 %}
                         <span class="status esgotado">Esgotado</span>
-                        {% elif item.quantidade_disponivel <= 2 %} <span class="status baixo">Estoque baixo</span>
-                            {% else %}
-                            <span class="status disponivel">Disponível</span>
-                            {% endif %}
+                        {% elif item.quantidade_disponivel <= 2 %}
+                        <span class="status baixo">Estoque baixo</span>
+                        {% else %}
+                        <span class="status disponivel">Disponível</span>
+                        {% endif %}
                     </div>
                 </article>
                 {% empty %}
@@ -148,6 +156,16 @@
                                 <option value="Instrumento">Instrumento</option>
                             </select>
                         </div>
+
+                        <div class="campo-modal">
+                            <label for="novo-comp-imagem">Imagem do componente</label>
+                                <input
+                                    type="file"
+                                    id="novo-comp-imagem"
+                                    name="imagem"
+                                    accept="image/png,image/jpeg,image/webp"
+                                >
+                            </div>
 
                         <div class="campo-modal">
                             <label for="novo-comp-total">Qtd. Total</label>

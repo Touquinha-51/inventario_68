@@ -18,28 +18,6 @@
   const MAX_MB = 10;
   const TIPOS = ["image/jpeg", "image/png", "image/webp"];
 
-  /* ====================================================================
-   * A) DADOS DE EXEMPLO
-   * Na versão real, estes arrays NÃO existem no JS: os dados vêm do
-   * banco, via fetch() para uma view do Django (veja buscarUsuarios e
-   * buscarComponentes mais abaixo, onde está indicado o que trocar).
-   * ==================================================================== */
-  /* const USUARIOS = [
-    { id: 11, nome: "Ana Beatriz Lima",       email: "ana.lima@exemplo.com" },
-    { id: 12, nome: "Bruno Henrique Costa",   email: "bruno.costa@exemplo.com" },
-    { id: 13, nome: "Camila Ferreira Rocha",  email: "camila.rocha@exemplo.com" },
-    { id: 14, nome: "Carlos Eduardo Souza",   email: "carlos.souza@exemplo.com" },
-    { id: 15, nome: "Daniel Araújo Pereira",  email: "daniel.pereira@exemplo.com" },
-    { id: 16, nome: "Eduarda Martins Nunes",  email: "eduarda.nunes@exemplo.com" },
-    { id: 17, nome: "Felipe Gomes Barbosa",   email: "felipe.barbosa@exemplo.com" },
-    { id: 18, nome: "Gabriela Dantas Melo",   email: "gabriela.melo@exemplo.com" },
-    { id: 19, nome: "João Pedro Alves",       email: "joao.alves@exemplo.com" },
-    { id: 20, nome: "Lucas Mendes Cardoso",   email: "lucas.cardoso@exemplo.com" },
-    { id: 21, nome: "Lucas Teixeira Moura",   email: "lucas.moura@exemplo.com" },
-    { id: 22, nome: "Maria Clara Santos",     email: "maria.santos@exemplo.com" },
-    { id: 23, nome: "Rafael Nogueira Lopes",  email: "rafael.lopes@exemplo.com" },
-    { id: 24, nome: "Tainá Oliveira Reis",    email: "taina.reis@exemplo.com" },
-  ]; */
 
   /* ====================================================================
    * B) FUNÇÕES AUXILIARES
@@ -68,33 +46,6 @@
     );
     return fragmento;
   }
-
-  /* function iniciais(nome) {
-    const partes = nome.trim().split(/\s+/);
-    const letras =
-      partes.length > 1
-        ? partes[0][0] + partes[partes.length - 1][0]
-        : nome.trim().slice(0, 2);
-    return letras.toUpperCase();
-  } */
-
-  // Bolinha do usuário: foto (se existir) ou iniciais com cor fixa por id.
-  /* const CORES_AVATAR = ["#2552c9", "#0d9488", "#b45309", "#7c3aed", "#be123c", "#0369a1"]; */ 
-
-/* function criarAvatar(usuario) {
-    const avatar = document.createElement("span");
-    avatar.className = "avatar";
-    if (usuario.foto) {
-      const img = document.createElement("img");
-      img.src = usuario.foto;
-      img.alt = "";
-      avatar.appendChild(img);
-    } else {
-      avatar.textContent = iniciais(usuario.nome);
-      avatar.style.background = CORES_AVATAR[usuario.id % CORES_AVATAR.length];
-    }
-    return avatar;
-  } */ 
 
   /* ====================================================================
    * C) AUTOCOMPLETE (componente genérico, usado em 2 lugares)
@@ -329,91 +280,6 @@
   }
 
   /* ====================================================================
-   * D2) COLABORADORES
-   * Campo com sugestões: lista todos os usuários ao clicar; filtra por
-   * nome OU e-mail ao digitar. Escolher um usuário cria um chip com um
-   * <input hidden name="colaboradores" value="<id do usuário>">.
-   * ==================================================================== */
-  /* function iniciarColaboradores() {
-    const campo = document.getElementById("colab-nome");
-    const chips = document.getElementById("colaboradores");
-
-    function jaSelecionado(id) {
-      return Boolean(chips.querySelector(`.colaborador[data-id="${id}"]`));
-    } */
-
-    /* --- FONTE DE DADOS ---------------------------------------------
-     * Versão de exemplo: filtra o array USUARIOS.
-     * Versão Django: troque o corpo desta função por:
-     *
-     *   const resposta = await fetch(`/projetos/usuarios/buscar/?q=${encodeURIComponent(termo)}`);
-     *   const dados = await resposta.json();
-     *   return dados.resultados.filter((u) => !jaSelecionado(u.id));
-     * ----------------------------------------------------------------- */
-    /* async function buscarUsuarios(termo) {
-      const busca = normalizar(termo);
-      return USUARIOS.filter(
-        (u) =>
-          !jaSelecionado(u.id) &&
-          (normalizar(u.nome).includes(busca) || normalizar(u.email).includes(busca))
-      );
-    }
-
-    function renderUsuario(usuario, termo) {
-      const linha = document.createElement("div");
-      linha.className = "ac__linha";
-
-      const texto = document.createElement("div");
-      texto.className = "ac__texto";
-      const titulo = document.createElement("span");
-      titulo.className = "ac__titulo";
-      titulo.append(destacar(usuario.nome, termo));
-      const sub = document.createElement("span");
-      sub.className = "ac__sub";
-      sub.append(destacar(usuario.email, termo));
-      texto.append(titulo, sub);
-
-      linha.append(texto, criarAvatar(usuario));
-      return linha;
-    }
-
-    function adicionar(usuario) {
-      const item = document.createElement("li");
-      item.className = "colaborador";
-      item.dataset.id = usuario.id;
-
-      const texto = document.createElement("span");
-      texto.className = "colaborador-nome";
-      texto.textContent = usuario.nome;
-
-      const remover = document.createElement("button");
-      remover.type = "button";
-      remover.className = "colaborador-remover";
-      remover.setAttribute("aria-label", `Remover ${usuario.nome}`);
-      remover.textContent = "×";
-      remover.addEventListener("click", () => item.remove());
-
-      const oculto = document.createElement("input");
-      oculto.type = "hidden";
-      oculto.name = "colaboradores";
-      oculto.value = usuario.id;
-
-      item.append(criarAvatar(usuario), texto, remover, oculto);
-      chips.appendChild(item);
-
-      campo.value = "";
-      campo.focus();
-    }
-
-    criarAutocomplete({
-      input: campo,
-      buscar: buscarUsuarios,
-      renderItem: renderUsuario,
-      aoEscolher: adicionar,
-    });
-  } */
-
-  /* ====================================================================
    * D3) COMPONENTES
    * Cada linha é um clone do <template id="tpl-componente"> e ganha o seu
    * próprio autocomplete, ligado ao catálogo de componentes.
@@ -437,16 +303,16 @@
       if (!termo.trim()) return [];
 
       const resposta = await fetch(
-        `/itens/inventario/buscar/?q=${encodeURIComponent(termo)}`
+          `${URL_BUSCAR_ITEM}?q=${encodeURIComponent(termo)}`
       );
 
       if (!resposta.ok) {
-        throw new Error("Erro ao buscar componentes.");
+          throw new Error("Erro ao buscar componentes.");
       }
 
       const dados = await resposta.json();
       return dados.resultados;
-    }
+}
 
     function renderComponente(componente, termo) {
       const linha = document.createElement("div");
