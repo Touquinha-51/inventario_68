@@ -178,7 +178,7 @@ def confirmar_codigo(request):
     else:
         form = CodigoForm()
         print("ETAPA 4 - Antes de renderizar")
-    return render(request, "confirmar_codigo.html", {"form": form})
+    return HttpResponse("TESTE: página de confirmação funcionando!")
 
 def reenviar_codigo(request):
     if request.method == "POST":
