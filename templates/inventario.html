@@ -14,29 +14,8 @@
 <body>
     <div class="pagina">
         <div class="barras">
-            <nav class="navbar">
-                <a href="{% url 'home' %}">
-                    <img src="{% static 'img/logo-inv-branco.png' %}" alt="Logo do Inventário 68" class="logo_inv68">
-                </a>
-
-                <ul class="links-nav">
-                    <li><a href="{% url 'inventario' %}">Componentes</a></li>
-                    <li><a href="#">Projetos</a></li>
-                    {% if user.is_authenticated %}
-                    <li><a href="{% url 'criar_projeto' %}">+ Criar</a></li>
-                    {% endif %}
-                </ul>
-
-                <div class="area-auth-nav">
-                    {% if user.is_authenticated %}
-                    <a href="{% url 'perfil' %}" title="Meu Perfil ({{ user.nome }})">
-                        <img src="{% static 'img/usuario_botao.png' %}" alt="Botão de usuário" class="usuario-botao">
-                    </a>
-                    {% else %}
-                    <a href="{% url 'login' %}" class="btn-login-nav">Entrar</a>
-                    {% endif %}
-                </div>
-            </nav>
+            
+            {% include 'includes/navbar.html' %}
 
             <div class="sideBar">
                 <aside>
@@ -100,9 +79,19 @@
                             </span>
 
                             {% if user.is_authenticated and user.is_admin_user %}
-                            <a href="{% url 'editar_item' item.id %}" class="btn-editar-card"
-                                title="Editar componente"><i class="fa-solid fa-pencil"></i></a>
-
+                            <button
+                                type="button"
+                                class="btn-editar-card btn-abrir-edicao"
+                                title="Editar componente"
+                                data-url="{% url 'editar_item' item.id %}"
+                                data-nome="{{ item.nome }}"
+                                data-tipo="{{ item.tipo }}"
+                                data-total="{{ item.quantidade_total }}"
+                                data-descricao="{{ item.descricao }}"
+                            >
+                                <i class="fa-solid fa-pencil"></i>
+                            </button>
+                            
                             <form method="POST" action="{% url 'excluir_item' item.id %}" style="display: inline;"
                                 onsubmit="return confirm('Deseja remover &quot;{{ item.nome }}&quot; do inventário?');">
                                 {% csrf_token %}
@@ -127,26 +116,33 @@
         </main>
 
         {% if user.is_authenticated and user.is_admin_user %}
-        <!-- Modal do Admin para Adicionar Componente -->
-        <div id="modal-novo-comp" class="modal-overlay oculto">
+        <div id="modal-comp" class="modal-overlay oculto">
             <div class="modal-box">
+
                 <div class="modal-cabecalho">
-                    <h3>Adicionar Novo Componente</h3>
-                    <button type="button" id="btn-fechar-modal-comp" class="btn-fechar-modal">&times;</button>
+                    <h3 id="titulo-modal-comp">Adicionar Novo Componente</h3>
+
+                    <button type="button" id="btn-fechar-modal-comp"
+                        class="btn-fechar-modal">&times;</button>
                 </div>
 
-                <form method="POST" action="{% url 'criar_item' %}" enctype="multipart/form-data">
+                <form id="form-comp" method="POST"
+                    action="{% url 'criar_item' %}"
+                    enctype="multipart/form-data">
+
                     {% csrf_token %}
 
                     <div class="campo-modal">
                         <label for="novo-comp-nome">Nome do componente</label>
-                        <input type="text" id="novo-comp-nome" name="nome" maxlength="50"
-                            placeholder="Ex: Sensor Ultrassônico HC-SR04" required>
+                        <input type="text" id="novo-comp-nome" name="nome"
+                            maxlength="50" required>
                     </div>
 
                     <div class="linha-dupla-modal">
+
                         <div class="campo-modal">
                             <label for="novo-comp-tipo">Categoria / Tipo</label>
+
                             <select id="novo-comp-tipo" name="tipo" required>
                                 <option value="Microcontrolador">Microcontrolador</option>
                                 <option value="Passivo">Passivo</option>
@@ -159,28 +155,30 @@
 
                         <div class="campo-modal">
                             <label for="novo-comp-imagem">Imagem do componente</label>
-                                <input
-                                    type="file"
-                                    id="novo-comp-imagem"
-                                    name="imagem"
-                                    accept="image/png,image/jpeg,image/webp"
-                                >
-                            </div>
+                            <input type="file" id="novo-comp-imagem"
+                                name="imagem"
+                                accept="image/png,image/jpeg,image/webp">
+                        </div>
 
                         <div class="campo-modal">
                             <label for="novo-comp-total">Qtd. Total</label>
-                            <input type="number" id="novo-comp-total" name="quantidade_total" min="0" value="5"
-                                required>
+                            <input type="number" id="novo-comp-total"
+                                name="quantidade_total" min="0" required>
                         </div>
+
                     </div>
 
                     <div class="campo-modal">
                         <label for="novo-comp-desc">Descrição técnica</label>
-                        <textarea id="novo-comp-desc" name="descricao" rows="3" maxlength="200"
-                            placeholder="Para que serve e como funciona no circuito..." required></textarea>
+
+                        <textarea id="novo-comp-desc" name="descricao"
+                            rows="3" maxlength="200" required></textarea>
                     </div>
 
-                    <button type="submit" class="btn-salvar-modal">Salvar Componente</button>
+                    <button type="submit" class="btn-salvar-modal">
+                        Salvar Componente
+                    </button>
+
                 </form>
             </div>
         </div>
@@ -193,14 +191,64 @@
 
     {% if user.is_authenticated and user.is_admin_user %}
     <script>
-        const modalComp = document.getElementById('modal-novo-comp');
-        const btnAbrirModal = document.getElementById('btn-abrir-modal-comp');
-        const btnFecharModal = document.getElementById('btn-fechar-modal-comp');
+        const modalComp = document.getElementById("modal-comp");
+        const formComp = document.getElementById("form-comp");
 
-        btnAbrirModal?.addEventListener('click', () => modalComp.classList.remove('oculto'));
-        btnFecharModal?.addEventListener('click', () => modalComp.classList.add('oculto'));
-        modalComp?.addEventListener('click', (e) => {
-            if (e.target === modalComp) modalComp.classList.add('oculto');
+        const btnAbrirModal = document.getElementById("btn-abrir-modal-comp");
+        const btnFecharModal = document.getElementById("btn-fechar-modal-comp");
+
+        const tituloModal = document.getElementById("titulo-modal-comp");
+
+        const campoNome = document.getElementById("novo-comp-nome");
+        const campoTipo = document.getElementById("novo-comp-tipo");
+        const campoImagem = document.getElementById("novo-comp-imagem");
+        const campoTotal = document.getElementById("novo-comp-total");
+        const campoDescricao = document.getElementById("novo-comp-desc");
+
+        const urlCriarItem = "{% url 'criar_item' %}";
+
+        // Abrir modal para criar
+        btnAbrirModal?.addEventListener("click", () => {
+            formComp.reset();
+
+            formComp.action = urlCriarItem;
+            tituloModal.textContent = "Adicionar Novo Componente";
+
+            modalComp.classList.remove("oculto");
+        });
+
+        // Abrir modal para editar
+        document.querySelectorAll(".btn-abrir-edicao").forEach(botao => {
+
+            botao.addEventListener("click", () => {
+
+                formComp.action = botao.dataset.url;
+
+                campoNome.value = botao.dataset.nome;
+                campoTipo.value = botao.dataset.tipo;
+                campoTotal.value = botao.dataset.total;
+                campoDescricao.value = botao.dataset.descricao;
+
+                // O navegador não permite preencher um input file
+                campoImagem.value = "";
+
+                tituloModal.textContent = "Editar Componente";
+
+                modalComp.classList.remove("oculto");
+            });
+
+        });
+
+        // Fechar modal
+        btnFecharModal?.addEventListener("click", () => {
+            modalComp.classList.add("oculto");
+        });
+
+        // Fechar clicando fora
+        modalComp?.addEventListener("click", (e) => {
+            if (e.target === modalComp) {
+                modalComp.classList.add("oculto");
+            }
         });
     </script>
     {% endif %}
