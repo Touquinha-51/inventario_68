@@ -108,13 +108,19 @@ def criar_conta(request):
 
 def confirmar_codigo(request):
 
+    print("ETAPA 1 - Entrou na view")
+
     email = request.session.get("usuario_email")
+
+    print("ETAPA 2 - Email da sessão:", email)
 
     if not email:
         messages.error(request, "Sessão de confirmação não encontrada.")
         return redirect("criar_conta")
 
     usuario = get_object_or_404(Usuario, email=email)
+
+    print("ETAPA 3 - Usuário encontrado:", usuario.email)
 
     if request.method == "POST":
         form = CodigoForm(request.POST)
@@ -168,8 +174,10 @@ def confirmar_codigo(request):
                     print("tentativas:", usuario.tentativas)
         else:
             messages.error(request, "formulário inválido")
+
     else:
         form = CodigoForm()
+        print("ETAPA 4 - Antes de renderizar")
     return render(request, "confirmar_codigo.html", {"form": form})
 
 def reenviar_codigo(request):
