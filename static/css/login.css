@@ -5,7 +5,10 @@ body {
 }
 
 .container {
-    background: linear-gradient(135deg, #0e0d1b 0%, #1b2433 50%, #324252 100%);
+    background: 
+        url("../img/caixas-fundo-login.png") center / cover no-repeat,
+        linear-gradient(135deg, #0e0d1b 0%, #1b2433 50%, #324252 100%);
+        
     min-height: 100vh;
     width: 100%;
     padding-bottom: 40px;
@@ -17,15 +20,17 @@ body {
     position: relative;
 }
 
-.container::after {
-    content: "";
-    background-image: url("../img/caixas-fundo-login.png");
-    background-position: center;
-    background-size: cover;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
+.container > a {
+    position: relative;
+    z-index: 2;
+}
+
+.logo-inv68 {
+    width: 400px;
+    height: auto;
+    margin: 30px;
+    position: relative;
+    z-index: 2;
 }
 
 .login-quadrado {
@@ -137,12 +142,6 @@ h2 {
     box-shadow: 0px 10px 30px -12px #00000056;
 }
 
-.logo-inv68 {
-    width: 400px;
-    height: auto;
-    margin: 30px;
-    z-index: 1;
-}
 
 p {
     font-family: "Archivo Black", sans-serif;
