@@ -127,7 +127,7 @@ input[type="number"] {
     -moz-appearance: textfield;
 }
 
-/* Imagens */
+/* Imagem */
 .imagens {
     display: grid;
     grid-template-columns: 1fr;
