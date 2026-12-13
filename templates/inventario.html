@@ -8,6 +8,7 @@
     <title>Componentes</title>
     <link rel="stylesheet" href="{% static 'css/inventario.css' %}">
     <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 
 <body>
@@ -93,12 +94,12 @@
 
                             {% if user.is_authenticated and user.is_admin_user %}
                             <a href="{% url 'editar_item' item.id %}" class="btn-editar-card"
-                                title="Editar componente">✎</a>
+                                title="Editar componente"><i class="fa-solid fa-pencil"></i></a>
 
                             <form method="POST" action="{% url 'excluir_item' item.id %}" style="display: inline;"
                                 onsubmit="return confirm('Deseja remover &quot;{{ item.nome }}&quot; do inventário?');">
                                 {% csrf_token %}
-                                <button type="submit" class="btn-remover-card" title="Remover componente">🗑️</button>
+                                <button type="submit" class="btn-remover-card" title="Remover componente"><i class="fa-solid fa-trash"></i></button>
                             </form>
                             {% endif %}
                         </div>

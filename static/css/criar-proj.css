@@ -17,15 +17,13 @@ body {
     background: linear-gradient(135deg, #0e0d1b 0%, #1b2433 50%, #324252 100%);
     min-height: 100vh;
     width: 100%;
-    padding-bottom: 40px 20px;
+    padding: 40px 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 0px;
     position: relative;
     isolation: isolate;
-    padding: 40px 20px;
 }
 
 .container::after {
@@ -33,10 +31,11 @@ body {
     background-image: url("../img/caixas-fundo-login.png");
     background-position: center;
     background-size: cover;
+    background-repeat: no-repeat;
     position: absolute;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     z-index: 0;
+    pointer-events: none;
 }
 
 /* Div container: caixa azul */
@@ -47,7 +46,8 @@ body {
     border-radius: 20px;
     padding: 25px 40px 40px 35px;
     box-shadow: 0px 10px 30px #00000056;
-    z-index: 1;
+    position: relative;
+    z-index: 2;
 }
 
 .titulo-pag {
@@ -400,11 +400,16 @@ input[type="number"] {
 .ac {
     position: relative;
     min-width: 0;
+    z-index: 10;
+}
+
+.ac:focus-within {
+    z-index: 50;
 }
 
 .ac__lista {
     position: absolute;
-    z-index: 30;
+    z-index: 100;
     left: 0;
     right: 0;
     top: calc(100% + 4px);

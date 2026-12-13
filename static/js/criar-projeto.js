@@ -14,8 +14,8 @@
   "use strict";
 
   const form = document.getElementById("form-criar-projeto");
-  const MAX_IMAGENS = 5;
-  const MAX_MB = 5;
+  const MAX_IMAGENS = 1;
+  const MAX_MB = 10;
   const TIPOS = ["image/jpeg", "image/png", "image/webp"];
 
   /* ====================================================================
