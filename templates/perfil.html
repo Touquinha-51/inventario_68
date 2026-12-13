@@ -13,23 +13,7 @@
 
 <body>
 
-    <nav class="navbar">
-        <a href="{% url 'home' %}">
-            <img src="{% static 'img/logo-inv-branco.png' %}" alt="Logo do Inventário 68" class="logo_inv68">
-        </a>
-
-        <ul class="links-nav">
-            <li><a href="{% url 'inventario' %}">Componentes</a></li>
-            <li><a href="#">Projetos</a></li>
-            {% if user.is_authenticated %}
-            <li><a href="{% url 'criar_projeto' %}">+ Criar</a></li>
-            {% endif %}
-        </ul>
-
-        <a href="{% url 'perfil' %}" title="Meu Perfil ({{ user.nome }})">
-            <img src="{% static 'img/usuario_botao.png' %}" alt="Botão de usuário" class="usuario-botao">
-        </a>
-    </nav>
+    {% include 'includes/navbar.html' %}
 
     <main class="container-perfil">
         <div class="cabecalho-perfil">

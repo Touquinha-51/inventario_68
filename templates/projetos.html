@@ -7,34 +7,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projetos</title>
     <link rel="stylesheet" href="{% static 'css/projetos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/projeto_card.css' %}">
     <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
 </head>
 
 <body>
     <div class="pagina">
-        <nav class="navbar">
-            <a href="{% url 'home' %}">
-                <img src="{% static 'img/logo-inv-branco.png' %}" alt="Logo do Inventário 68" class="logo_inv68">
-            </a>
-
-            <ul class="links-nav">
-                <li><a href="{% url 'inventario' %}">Componentes</a></li>
-                <li><a href="#">Projetos</a></li>
-                {% if user.is_authenticated %}
-                <li><a href="{% url 'criar_projeto' %}">+ Criar</a></li>
-                {% endif %}
-            </ul>
-
-            <div class="area-auth-nav">
-                {% if user.is_authenticated %}
-                <a href="{% url 'perfil' %}" title="Meu Perfil ({{ user.nome }})">
-                    <img src="{% static 'img/usuario_botao.png' %}" alt="Botão de usuário" class="usuario-botao">
-                </a>
-                {% else %}
-                <a href="{% url 'login' %}" class="btn-login-nav">Entrar</a>
-                {% endif %}
-            </div>
-        </nav>
+        
+        {% include 'includes/navbar.html' %}
 
         <main class="container-projetos">
 

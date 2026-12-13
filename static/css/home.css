@@ -37,76 +37,6 @@ body {
   pointer-events: none;
 }
 
-/* Navbar */
-.navbar {
-  background-color: #102350;
-  border-bottom-left-radius: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  height: 100px;
-  padding: 0 28px;
-  position: relative;
-  z-index: 10;
-}
-
-.logo_inv68 {
-  width: 240px;
-  height: auto;
-  display: block;
-}
-
-.links-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  list-style: none;
-}
-
-.links-nav li a {
-  color: white;
-  text-decoration: none;
-  display: block;
-  font-family: 'Archivo Black', sans-serif;
-  font-weight: 500;
-  font-size: 15px;
-  padding: 8px 12px;
-}
-
-.links-nav li a:hover {
-  color: #60a5fa;
-}
-
-.area-auth-nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  min-width: 100px;
-}
-
-.usuario-botao {
-  width: 56px;
-  height: auto;
-  display: block;
-}
-
-.btn-login-nav {
-  background-color: #2563eb;
-  color: #ffffff;
-  text-decoration: none;
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 14px;
-  padding: 10px 22px;
-  border-radius: 8px;
-  transition: background-color 0.15s;
-}
-
-.btn-login-nav:hover {
-  background-color: #1d4ed8;
-}
-
 /* Conteúdo Centralizado da Home */
 .container-home {
   max-width: 900px;
@@ -154,53 +84,6 @@ body {
   align-items: stretch;
   gap: 32px;
   width: 100%;
-}
-
-.card {
-  background: #ffffff;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  width: 300px;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-}
-
-.imagem-proj {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-
-.card_body {
-  padding-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.nome-proj {
-  font-size: 16px;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.veja_mais {
-  color: #2563eb;
-  font-weight: 600;
-  font-size: 0.9rem;
-  text-decoration: none;
-}
-
-.veja_mais:hover {
-  text-decoration: underline;
 }
 
 /* === CONTROLE DE VISIBILIDADE POR PERFIL === */

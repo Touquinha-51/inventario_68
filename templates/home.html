@@ -8,34 +8,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Início</title>
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/projeto_card.css' %}">
     <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
 </head>
 
 <body>
     <div class="homepage">
-        <nav class="navbar">
-            <a href="{% url 'home' %}">
-                <img src="{% static 'img/logo-inv-branco.png' %}" alt="Logo do Inventário 68" class="logo_inv68">
-            </a>
-
-            <ul class="links-nav">
-                <li><a href="{% url 'inventario' %}">Componentes</a></li>
-                <li><a href="#">Projetos</a></li>
-                {% if user.is_authenticated %}
-                <li><a href="{% url 'criar_projeto' %}">+ Criar</a></li>
-                {% endif %}
-            </ul>
-
-            <div class="area-auth-nav">
-                {% if user.is_authenticated %}
-                <a href="{% url 'perfil' %}" title="Meu Perfil ({{ user.nome }})">
-                    <img src="{% static 'img/usuario_botao.png' %}" alt="Botão de usuário" class="usuario-botao">
-                </a>
-                {% else %}
-                <a href="{% url 'login' %}" class="btn-login-nav">Entrar</a>
-                {% endif %}
-            </div>
-        </nav>
+        
+        {% include 'includes/navbar.html' %}
 
         <main class="container-home">
             <div class="cabecalho-home">
@@ -52,33 +32,40 @@
             <div class="cards_grade">
                 {% if user.is_authenticated and meus_projetos %}
                 {% for projeto in meus_projetos|slice:":2" %}
-                <div class="card">
-                    {% if projeto.imagem %}
-                    <img src="{{ projeto.imagem.url }}" class="imagem-proj" alt="Imagem de {{ projeto.nome }}">
-                    {% else %}
-                    <img src="{% static 'img/proj1.png' %}" class="imagem-proj" alt="Imagem padrão do projeto">
-                    {% endif %}
-
-                    <div class="card_body">
-                        <p class="nome-proj">{{ projeto.nome }}</p>
-                        <a href="{% url 'editar_projeto' projeto.id %}" class="veja_mais">Gerenciar projeto</a>
+                <article class="card-projeto destaque-meu">
+                    <div class="card-topo">
+                        <span class="badge-autor">Seu projeto</span>
+                        {% if projeto.ativo %}
+                        <span class="status andamento">Em andamento</span>
+                        {% else %}    
+                        <span class="status concluido">Concluído</span>
+                        {% endif %}
                     </div>
-                </div>
-                {% endfor %}
-                {% else %}
-                {% for projeto in projetos|slice:":2" %}
-                <div class="card">
-                    {% if projeto.imagem %}
-                    <img src="{{ projeto.imagem.url }}" class="imagem-proj" alt="Imagem de {{ projeto.nome }}">
-                    {% else %}
-                    <img src="{% static 'img/proj1.png' %}" class="imagem-proj" alt="Imagem padrão do projeto">
-                    {% endif %}
 
-                    <div class="card_body">
-                        <p class="nome-proj">{{ projeto.nome }}</p>
-                        <a href="#" class="veja_mais">Veja mais</a>
+                    <h4>{{ projeto.nome }}</h4>
+                    <p class="descricao">{{ projeto.descricao }}</p>
+
+                    <div class="componentes-usados">                            
+                        {% for pi in projeto.projetoitem_set.all %}
+                        <span class="tag-comp">{{ pi.quantidade }}x {{ pi.item.nome }}</span>
+                        {% empty %}
+                        <span class="tag-comp">Sem componentes vinculados</span>
+                        {% endfor %}
                     </div>
-                </div>
+
+                    <div class="card-rodape">
+                        <span class="data">Criado em {{ projeto.criado_em|date:"d/m/Y" }}</span>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <a href="{% url 'editar_projeto' projeto.id %}" class="link-detalhes">Gerenciar →</a>
+                            <form method="POST" action="{% url 'excluir_projeto' projeto.id %}"
+                                style="display: inline;"
+                                onsubmit="return confirm('Deseja excluir seu projeto &quot;{{ projeto.nome }}&quot;?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-admin-remover-proj">Excluir</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
                 {% empty %}
                 <p style="color: #cbd5e1;">Nenhum projeto cadastrado ainda.</p>
                 {% endfor %}
