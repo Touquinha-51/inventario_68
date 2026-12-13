@@ -202,12 +202,20 @@ def reenviar_codigo(request):
             usuario.tentativas = 0
             usuario.save()
 
-            send_mail(
-                subject="Confirmação de email - Inventário 68",
-                message=f"Seu código de confirmação é: {usuario.codigo_confirmacao}",
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[usuario.email],
-            )
+            try:
+                resultado = send_mail(
+                    subject="Confirmação de email - Inventário 68",
+                    message=f"Seu código de confirmação é: {usuario.codigo_confirmacao}",
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[usuario.email],
+                )
+
+                if resultado == 0:
+                    raise Exception("O servidor não confirmou o envio do email.")
+
+            except Exception as erro:
+                print("ERRO AO ENVIAR EMAIL:", repr(erro))
+                messages.error(request, "Não foi possível enviar o código. Tente solicitar um novo.")
 
             messages.success(request, "Código reenviado para o seu email.")
 
