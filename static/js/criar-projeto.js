@@ -498,3 +498,10 @@ function validarFaixa(input) {
     input.value = max;
   }
 }
+
+const campo = document.getElementById('descricao');
+
+campo.addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = (this.scrollHeight) + 'px';
+});
