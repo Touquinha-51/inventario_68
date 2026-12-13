@@ -85,12 +85,12 @@ def editar_projeto(request, id_projeto):
         if request.method =="POST":
             form = CriarProjeto(request.POST, request.FILES, instance=projeto)
             if form.is_valid():
-                item_ids = request.POST.getlist("id_tem")
+                item_ids = request.POST.getlist("id_item")
                 quantidades = request.POST.getlist("quantidade")
 
                 if len(item_ids) != len(quantidades):
                     messages.error(request, "Dados dos itens inválidos.")
-                    return redirect("criar_projeto")
+                    return redirect("editar_projeto", id_projeto=projeto.id)
 
                 itens_selecionados = []
 
@@ -101,21 +101,21 @@ def editar_projeto(request, id_projeto):
                         quantidade = int(quantidade)
                     except ValueError:
                         messages.error(request, "Quantidade inválida.")
-                        return redirect("criar_projeto")
+                        return redirect("editar_projeto", id_projeto=projeto.id)
 
                     if quantidade <= 0:
                         messages.error(request, "Quantidade inválida")
-                        return redirect("criar_projeto")
+                        return redirect("editar_projeto", id_projeto=projeto.id)
 
                     quantidade_atual = ProjetoItem.objects.filter(projeto=projeto,item=item).values_list("quantidade", flat=True).first() or 0
 
                     if item.quantidade_disponivel < quantidade - quantidade_atual:
                         messages.error(request, f"quantidade de {item.nome} maior do que a disponível")
-                        return redirect("criar_projeto")
+                        return redirect("editar_projeto", id_projeto=projeto.id)
 
                     if any(item_selecionado.id == item.id for item_selecionado, _ in itens_selecionados):
                         messages.error(request, "Itens repetidos")
-                        return redirect("criar_projeto")
+                        return redirect("editar_projeto", id_projeto=projeto.id)
 
                     itens_selecionados.append((item, quantidade))
 
@@ -137,12 +137,12 @@ def editar_projeto(request, id_projeto):
             else:
                 messages.error(request, "Falha ao atualizar projeto")
 
-            return redirect("criar_projeto")
+            return redirect("editar_projeto", id_projeto=projeto.id)
 
         else:
             form = CriarProjeto(instance=projeto)
             itens_projeto = ProjetoItem.objects.filter(projeto=projeto).select_related("item")
-            return render(request, "criar_projeto.html", {"form": form, "editar": True, "itens_projeto": itens_projeto})
+            return render(request, "criar_projeto.html", {"form": form, "editar": True, "projeto": projeto, "itens_projeto": itens_projeto})
 
     else:
         messages.error(request, "Você não possuí permissão para executar esta ação")

@@ -13,7 +13,7 @@
 (function () {
   "use strict";
 
-  const form = document.getElementById("form-projeto");
+  const form = document.getElementById("form-criar-projeto");
   const MAX_IMAGENS = 5;
   const MAX_MB = 5;
   const TIPOS = ["image/jpeg", "image/png", "image/webp"];
@@ -40,32 +40,6 @@
     { id: 23, nome: "Rafael Nogueira Lopes",  email: "rafael.lopes@exemplo.com" },
     { id: 24, nome: "Tainá Oliveira Reis",    email: "taina.reis@exemplo.com" },
   ]; */
-
-  const CATALOGO = [
-    { id: 1,  nome: "Resistor 220 Ω",              tipo: "Resistor" },
-    { id: 2,  nome: "Resistor 1 kΩ",               tipo: "Resistor" },
-    { id: 3,  nome: "Resistor 10 kΩ",              tipo: "Resistor" },
-    { id: 4,  nome: "Potenciômetro 10 kΩ",         tipo: "Resistor" },
-    { id: 5,  nome: "Capacitor eletrolítico 100 µF", tipo: "Capacitor" },
-    { id: 6,  nome: "Transistor BC547",            tipo: "Semicondutor" },
-    { id: 7,  nome: "LED vermelho 5 mm",           tipo: "LED" },
-    { id: 8,  nome: "LED verde 5 mm",              tipo: "LED" },
-    { id: 9,  nome: "LED RGB",                     tipo: "LED" },
-    { id: 10, nome: "Arduino Uno R3",              tipo: "Microcontrolador" },
-    { id: 11, nome: "Arduino Nano",                tipo: "Microcontrolador" },
-    { id: 12, nome: "ESP32 DevKit",                tipo: "Microcontrolador" },
-    { id: 13, nome: "Protoboard 830 pontos",       tipo: "Montagem" },
-    { id: 14, nome: "Jumpers macho-macho",         tipo: "Montagem" },
-    { id: 15, nome: "Botão push button",           tipo: "Entrada" },
-    { id: 16, nome: "Sensor de temperatura DHT11", tipo: "Sensor" },
-    { id: 17, nome: "Sensor ultrassônico HC-SR04", tipo: "Sensor" },
-    { id: 18, nome: "Display LCD 16x2",            tipo: "Display" },
-    { id: 19, nome: "Display OLED SSD1306",        tipo: "Display" },
-    { id: 20, nome: "Servo motor SG90",            tipo: "Atuador" },
-    { id: 21, nome: "Módulo relé 5 V",             tipo: "Atuador" },
-    { id: 22, nome: "Buzzer ativo",                tipo: "Atuador" },
-    { id: 23, nome: "Módulo Bluetooth HC-05",      tipo: "Comunicação" },
-  ];
 
   /* ====================================================================
    * B) FUNÇÕES AUXILIARES
@@ -460,13 +434,18 @@
      * a opção "novo" continua igual.
      * ----------------------------------------------------------------- */
     async function buscarComponentes(termo) {
-      const busca = normalizar(termo);
-      const achados = CATALOGO.filter(
-        (c) => normalizar(c.nome).includes(busca) || normalizar(c.tipo).includes(busca)
+      if (!termo.trim()) return [];
+
+      const resposta = await fetch(
+        `/itens/inventario/buscar/?q=${encodeURIComponent(termo)}`
       );
-      const existeIgual = CATALOGO.some((c) => normalizar(c.nome) === busca);
-      if (termo && !existeIgual) achados.push({ novo: true, nome: termo });
-      return achados;
+
+      if (!resposta.ok) {
+        throw new Error("Erro ao buscar componentes.");
+      }
+
+      const dados = await resposta.json();
+      return dados.resultados;
     }
 
     function renderComponente(componente, termo) {
@@ -505,9 +484,9 @@
       const linha = molde.content.firstElementChild.cloneNode(true);
       lista.appendChild(linha);
 
-      const campoNome = linha.querySelector('[name="componente_nome"]');
-      const campoId = linha.querySelector('[name="componente_id"]');
-      const campoQtd = linha.querySelector('[name="componente_qtd"]');
+      const campoNome = linha.querySelector('[name="nome"]');
+      const campoId = linha.querySelector('[name="id_item"]');
+      const campoQtd = linha.querySelector('[name="quantidade"]');
 
       // Se o usuário editar o texto depois de escolher, o id deixa de valer
       campoNome.addEventListener("input", () => {
@@ -530,7 +509,7 @@
     }
 
     botaoAdicionar.addEventListener("click", () => {
-      adicionarLinha().querySelector('[name="componente_nome"]').focus();
+      adicionarLinha().querySelector('[name="nome"]').focus();
     });
 
     lista.addEventListener("click", (evento) => {
@@ -545,7 +524,7 @@
     lista.addEventListener("keydown", (evento) => {
       if (evento.key !== "Enter" || evento.target.tagName !== "INPUT") return;
       evento.preventDefault();
-      adicionarLinha().querySelector('[name="componente_nome"]').focus();
+      adicionarLinha().querySelector('[name="nome"]').focus();
     });
 
     adicionarLinha();
@@ -575,24 +554,35 @@
 
       let componentesValidos = 0;
       form.querySelectorAll(".componente").forEach((linha, i) => {
-        const campoNome = linha.querySelector('[name="componente_nome"]');
-        const campoQtd = linha.querySelector('[name="componente_qtd"]');
+        const campoNome = linha.querySelector('[name="nome"]');
+        const campoId = linha.querySelector('[name="id_item"]');
+        const campoQtd = linha.querySelector('[name="quantidade"]');
+
         const nomeComp = campoNome.value.trim();
         const qtd = Number(campoQtd.value);
 
-        if (!nomeComp && qtd === 1) return; // linha vazia: ignorada
+        if (!nomeComp && !campoId.value && !campoQtd.value) return;
+
         if (!nomeComp) {
           erros.push(`Componente ${i + 1}: informe o nome.`);
           campoNome.classList.add("campo--erro");
           return;
         }
+
+        if (!campoId.value) {
+          erros.push(`Componente ${i + 1}: selecione um item do inventário.`);
+          campoNome.classList.add("campo--erro");
+          return;
+        }
+
         if (!Number.isInteger(qtd) || qtd < 1 || qtd > 9999) {
           erros.push(`Componente ${i + 1}: quantidade deve ser de 1 a 9999.`);
           campoQtd.classList.add("campo--erro");
           return;
         }
+
         componentesValidos++;
-      });
+    });
 
       if (componentesValidos === 0 && erros.length === 0) {
         erros.push("Adicione pelo menos um componente.");

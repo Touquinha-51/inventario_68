@@ -20,7 +20,7 @@
 
             <br>
 
-            <form id="form-criar-projeto" method="POST" action="{% url 'criar_projeto' %}" enctype="multipart/form-data">
+            <form id="form-criar-projeto" method="POST" action="{% if editar %}{% url 'editar_projeto' %}{% else %}{% url 'criar_projeto' %}{% endif %}" enctype="multipart/form-data">
                 {% csrf_token %}
 
 
@@ -33,41 +33,9 @@
                     <!-- Imagens -->
                     <div class="imagens" id="imagens">
                         <label class="slot slot--capa">
-                            <input type="file" name="imagem_1" accept="image/jpeg,image/png,image/webp">
+                            <input type="file" name="imagem" accept="image/jpeg,image/png,image/webp">
                             <span class="slot-icone">+</span>
                             <span class="slot-texto">Capa</span>
-                            <img class="slot-preview" alt="" hidden>
-                            <button type="button" class="slot-remover" aria-label="Remover imagem" hidden>×</button>
-                        </label>
-
-                        <label class="slot">
-                            <input type="file" name="imagem_2" accept="image/jpeg,image/png,image/webp">
-                            <span class="slot-icone">+</span>
-                            <span class="slot-texto">Imagem 2</span>
-                            <img class="slot-preview" alt="" hidden>
-                            <button type="button" class="slot-remover" aria-label="Remover imagem" hidden>×</button>
-                        </label>
-
-                        <label class="slot">
-                            <input type="file" name="imagem_3" accept="image/jpeg,image/png,image/webp">
-                            <span class="slot-icone">+</span>
-                            <span class="slot-texto">Imagem 3</span>
-                            <img class="slot-preview" alt="" hidden>
-                            <button type="button" class="slot-remover" aria-label="Remover imagem" hidden>×</button>
-                        </label>
-
-                        <label class="slot">
-                            <input type="file" name="imagem_4" accept="image/jpeg,image/png,image/webp">
-                            <span class="slot-icone">+</span>
-                            <span class="slot-texto">Imagem 4</span>
-                            <img class="slot-preview" alt="" hidden>
-                            <button type="button" class="slot-remover" aria-label="Remover imagem" hidden>×</button>
-                        </label>
-
-                        <label class="slot">
-                            <input type="file" name="imagem_5" accept="image/jpeg,image/png,image/webp">
-                            <span class="slot-icone">+</span>
-                            <span class="slot-texto">Imagem 5</span>
                             <img class="slot-preview" alt="" hidden>
                             <button type="button" class="slot-remover" aria-label="Remover imagem" hidden>×</button>
                         </label>
@@ -77,20 +45,29 @@
 
                 <!-- Título -->
                 <section class="secao">
-                    <h2 class="secao-titulo"><span class="secao-num">2</span> Nome do projeto</h2>
+                    <h2 class="secao-titulo"><span class="secao-num">2</span>Nome do projeto</h2>
                     <input class="campo" id="nome" type="text" name="nome"
                         placeholder="Ex.: Sensor de temperatura com Arduino">
+                </section>
+
+                <!-- Descrição -->
+                <section class="secao">
+                    <h2 class="secao-titulo"><span class="secao-num">3</span>Descrição do Projeto</h2>
+                    <input class="campo" id="nome" type="text" name="descricao"
+                        placeholder="Descrição">
                 </section>
 
                 <!-- Componentes -->
                 <section class="secao">
                     <h2 class="secao-titulo"><span class="secao-num">4</span> Componentes e quantidades</h2>
 
-                    {% for relacao in itens_projeto %}
-                        <p>{{ relacao.item.nome }}</p>
-                        <input type="number" name="quantidade" value="{{ relacao.quantidade}}">
-                        <input type="hidden" name="item_id" value="{{ relacao.item.id }}">
-                    {% endfor %}
+                    {% if editar %}
+                        {% for relacao in itens_projeto %}
+                            <p>{{ relacao.item.nome }}</p>
+                            <input type="number" name="quantidade" value="{{ relacao.quantidade}}">
+                            <input type="hidden" name="id_item" value="{{ relacao.item.id }}">
+                        {% endfor %}
+                    {% endif %}
 
                     <div class="componentes-cabecalho">
                         <span class="componente-texto">Componente</span>
@@ -104,7 +81,11 @@
                 </section>
 
                 <!-- Botão -->
-                <button class="botao botao--primario" type="submit">Criar projeto</button>
+                {% if editar%}
+                <button class="botao botao--primario" type="submit">atualizar projeto</button>
+                {% else %}
+                <button class="botao botao--primario" type="submit">criar projeto</button>
+                {% endif %}
             </form>
         </div>
     </div>
@@ -113,11 +94,11 @@
     <template id="tpl-componente">
         <div class="componente">
             <div class="ac">
-                <input class="campo" type="text" name="componente_nome" maxlength="100" autocomplete="off"
+                <input class="campo" type="text" name="nome" maxlength="100" autocomplete="off"
                     placeholder="Buscar ou digitar componente…" aria-label="Nome do componente">
-                <input type="hidden" name="componente_id" value="">
+                <input type="hidden" name="id_item" value="">
             </div>
-            <input class="campo campo--qtd" type="number" name="componente_qtd" min="1" max="20" oninput="validarFaixa(this)" value="1" aria-label="Quantidade">
+            <input class="campo campo--qtd" type="number" name="quantidade" min="1" max="20" oninput="validarFaixa(this)" value="1" aria-label="Quantidade">
             <button type="button" class="botao-icone" data-remover aria-label="Remover componente">×</button>
         </div>
     </template>
