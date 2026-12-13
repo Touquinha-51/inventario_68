@@ -31,7 +31,7 @@
             {% endfor %}
             {% endif %}
 
-            <form method="POST" action="">
+            <form method="POST" action="{% url 'confirmar_codigo' %}">
                 {% csrf_token %}
 
                 <div class="cod-conf-num">
@@ -41,12 +41,10 @@
                 <button class="confirmar-cod-btn" type="submit">Confirmar código</button>
             </form>
 
-            {% if request.session.usuario_email %}
             <form method="POST" action="{% url 'reenviar_codigo' %}">
                 {% csrf_token %}
                 <button class="reenviar-cod" type="submit">Reenviar código</button>
             </form>
-            {% endif %}
         </div>
     </div>
 
