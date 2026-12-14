@@ -99,6 +99,7 @@
                     {% for projeto in projetos %}
                     <article class="card-projeto destaque-meu">
                         <div class="card-topo">
+                            <span class="badge-autor">{{ projeto.usuario.nome }}</span>
                             {% if projeto.ativo %}
                             <span class="status andamento">Em andamento</span>
                             {% else %}
@@ -122,7 +123,15 @@
                         <div class="card-rodape">
                             <span class="data">Criado em {{ projeto.criado_em|date:"d/m/Y" }}</span>
                             <div style="display: flex; gap: 10px; align-items: center;">
-                                <span class="data">por: {{ projeto.usuario.nome }}</span>
+                                {% if user.is_staff %}
+                                <a href="{% url 'editar_projeto' projeto.id %}" class="btn-editar-card btn-abrir-edicao"><i class="fa-solid fa-pencil"></i></a>
+                                <form method="POST" action="{% url 'excluir_projeto' projeto.id %}"
+                                    style="display: inline;"
+                                    onsubmit="return confirm('Deseja excluir seu projeto &quot;{{ projeto.titulo }}&quot;?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-admin-remover-proj">Excluir</button>
+                                </form>
+                                {% endif %}
                             </div>
                         </div>
                     </article>

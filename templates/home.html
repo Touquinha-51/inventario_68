@@ -17,7 +17,7 @@
     <div class="homepage">
         {% include 'includes/navbar.html' %}
         <div class="container-admin">
-            {% if user.is_staff and user.is_authenticated%}
+            {% if user.is_staff and user.is_authenticated %}
             <a href="{%url 'admin:index' %}" class="btn-ver-todos" class="btn-admin">Gerenciar usuários</a>
             {% endif %}
         </div>
@@ -76,18 +76,18 @@
                     </div>
                 </article>
                 {% empty %}
-                    <div class="estado-vazio">
-                        <p>Você ainda não criou nenhum projeto.</p>
-                        <a href="{% url 'criar_projeto' %}" class="btn-secundario">Criar meu primeiro projeto</a>
-                    </div>
+                <div class="estado-vazio">
+                    <p>Você ainda não criou nenhum projeto.</p>
+                    <a href="{% url 'criar_projeto' %}" class="btn-secundario">Criar meu primeiro projeto</a>
+                </div>
                 {% endfor %}
                 {% endif %}
 
                 {% if not user.is_authenticated%}
-                <div class="grade-projetos">
-                    {% for projeto in projetos %}
+                {% for projeto in projetos %}
                     <article class="card-projeto destaque-meu">
                         <div class="card-topo">
+                            <span class="badge-autor">{{ projeto.usuario.nome }}</span>
                             {% if projeto.ativo %}
                             <span class="status andamento">Em andamento</span>
                             {% else %}
@@ -102,24 +102,20 @@
                         <p class="descricao">{{ projeto.descricao }}</p>
                         <div class="componentes-usados">
                             {% for pi in projeto.projetoitem_set.all %}
-                             <span class="tag-comp">{{ pi.quantidade }}x {{ pi.item.nome }}</span>
-                             {% empty %}
-                             <span class="tag-comp">Sem componentes vinculados</span>
-                             {% endfor %}
+                            <span class="tag-comp">{{ pi.quantidade }}x {{ pi.item.nome }}</span>
+                            {% empty %}
+                            <span class="tag-comp">Sem componentes vinculados</span>
+                            {% endfor %}
                         </div>
 
                         <div class="card-rodape">
                              <span class="data">Criado em {{ projeto.criado_em|date:"d/m/Y" }}</span>
-                             <div style="display: flex; gap: 10px; align-items: center;">
-                                 <span class="data">por: {{ projeto.usuario.nome }}</span>
-                            </div>
                         </div>
                     </article>
-                    {% empty %}
-                    <p style="color: #cbd5e1;">Nenhum projeto cadastrado ainda.</p>
-                    {% endfor %}
-                    {% endif %}
-                </div>       
+                {% empty %}
+                <p style="color: #cbd5e1;">Nenhum projeto cadastrado ainda.</p>
+                {% endfor %}
+                {% endif %}    
             </div>
         </main>
     </div>
