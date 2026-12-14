@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.db import transaction
 from .models import Projeto, ProjetoItem
-from .forms import CriarProjeto
+from .forms import CriarProjeto, EditarProjeto
 from apps.itens.models import Item
 
 def projetos(request):
@@ -83,7 +83,7 @@ def editar_projeto(request, id_projeto):
     projeto = get_object_or_404(Projeto, id=id_projeto)
     if projeto.usuario == request.user or request.user.is_staff:
         if request.method =="POST":
-            form = CriarProjeto(request.POST, request.FILES, instance=projeto)
+            form = EditarProjeto(request.POST, request.FILES, instance=projeto)
             if form.is_valid():
                 projeto = form.save(commit=False)
 
@@ -148,7 +148,7 @@ def editar_projeto(request, id_projeto):
             return redirect("editar_projeto", id_projeto=projeto.id)
 
         else:
-            form = CriarProjeto(instance=projeto)
+            form = EditarProjeto(instance=projeto)
             itens_projeto = ProjetoItem.objects.filter(projeto=projeto).select_related("item")
             return render(request, "criar_projeto.html", {"form": form, "editar": True, "projeto": projeto, "itens_projeto": itens_projeto})
 

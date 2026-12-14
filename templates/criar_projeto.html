@@ -113,6 +113,15 @@
                         componente</button>
                 </section>
 
+                {% if editar %}
+                <!-- Status -->
+                <section class="secao">
+                    <h2 class="secao-titulo"><span class="secao-num">5</span>Status</h2>
+                    {{ form.ativo }}
+                    {{ form.ativo.errors }}
+                </section>
+                {% endif %}
+
                 <!-- Botão -->
                 {% if editar%}
                 <button class="botao botao--primario" type="submit">atualizar projeto</button>
