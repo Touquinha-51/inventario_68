@@ -11,7 +11,7 @@
         <li><a href="{% url 'inventario' %}">Componentes</a></li>
         <li><a href="{%url 'projetos' %}">Projetos</a></li>
         {% if user.is_authenticated %}
-        <li><a href="{% url 'criar_projeto' %}">+ Criar</a></li>
+        <li><a href="{% url 'criar_projeto' %}"><img class="botao-criar-proj" src="{% static 'img/botao-criar-projeto.png' %}" alt=""></a></li>
         {% endif %}
     </ul>
 
