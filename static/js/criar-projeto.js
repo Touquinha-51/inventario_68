@@ -222,6 +222,8 @@
     const aviso = document.getElementById("aviso-imagens");
 
     function atualizarContador() {
+      if (!contador) return;
+
       contador.textContent = document.querySelectorAll("#imagens .slot--cheio").length;
     }
 
