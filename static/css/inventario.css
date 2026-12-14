@@ -257,11 +257,13 @@ body {
   color: #ffffff;
 }
 
-.card-item img {
+.card-componente img {
     width: 150px;
     height: 150px;
-    max-width: 100%;
+    max-width: 150px;
+    max-height: 150px ;
     object-fit: contain;
+    display: block;
 }
 
 .codigo {
