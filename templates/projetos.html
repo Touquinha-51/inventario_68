@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="{% static 'css/projetos.css' %}">
     <link rel="stylesheet" href="{% static 'css/projeto_card.css' %}">
     <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 
 <body>
@@ -49,9 +50,11 @@
                             {% endif %}
                         </div>
 
-                        <h4>{{ projeto.nome }}</h4>
+                        <h4>{{ projeto.titulo }}</h4>
+                        {% if projeto.imagem %}
+                        <img src="{{ projeto.imagem.url }}" alt="Imagem atual do projeto">
+                        {% endif %}
                         <p class="descricao">{{ projeto.descricao }}</p>
-
                         <div class="componentes-usados">
                             {% for pi in projeto.projetoitem_set.all %}
                             <span class="tag-comp">{{ pi.quantidade }}x {{ pi.item.nome }}</span>
@@ -63,10 +66,10 @@
                         <div class="card-rodape">
                             <span class="data">Criado em {{ projeto.criado_em|date:"d/m/Y" }}</span>
                             <div style="display: flex; gap: 10px; align-items: center;">
-                                <a href="{% url 'editar_projeto' projeto.id %}" class="link-detalhes">Gerenciar →</a>
+                                <a href="{% url 'editar_projeto' projeto.id %}" class="btn-editar-card btn-abrir-edicao"><i class="fa-solid fa-pencil"></i></a>
                                 <form method="POST" action="{% url 'excluir_projeto' projeto.id %}"
                                     style="display: inline;"
-                                    onsubmit="return confirm('Deseja excluir seu projeto &quot;{{ projeto.nome }}&quot;?');">
+                                    onsubmit="return confirm('Deseja excluir seu projeto &quot;{{ projeto.titulo }}&quot;?');">
                                     {% csrf_token %}
                                     <button type="submit" class="btn-admin-remover-proj">Excluir</button>
                                 </form>
@@ -88,15 +91,14 @@
             <!-- SEÇÃO 2: Projetos de outros alunos -->
             <section class="secao-projetos">
                 <div class="titulo-secao">
-                    <h3>Projetos de Outros Alunos</h3>
-                    <span class="contador-badge">{{ projetos_alunos|length }}</span>
+                    <h3>Projetos</h3>
+                    <span class="contador-badge">{{ projetos|length }}</span>
                 </div>
 
                 <div class="grade-projetos">
-                    {% for projeto in projetos_alunos %}
-                    <article class="card-projeto">
+                    {% for projeto in projetos %}
+                    <article class="card-projeto destaque-meu">
                         <div class="card-topo">
-                            <span class="autor">Por <strong>{{ projeto.usuario.nome }}</strong></span>
                             {% if projeto.ativo %}
                             <span class="status andamento">Em andamento</span>
                             {% else %}
@@ -104,9 +106,11 @@
                             {% endif %}
                         </div>
 
-                        <h4>{{ projeto.nome }}</h4>
+                        <h4>{{ projeto.titulo }}</h4>
+                        {% if projeto.imagem %}
+                        <img src="{{ projeto.imagem.url }}" alt="Imagem atual do projeto">
+                        {% endif %}
                         <p class="descricao">{{ projeto.descricao }}</p>
-
                         <div class="componentes-usados">
                             {% for pi in projeto.projetoitem_set.all %}
                             <span class="tag-comp">{{ pi.quantidade }}x {{ pi.item.nome }}</span>
@@ -116,24 +120,11 @@
                         </div>
 
                         <div class="card-rodape">
-                            <span class="data">{{ projeto.criado_em|date:"d/m/Y" }}</span>
-                            {% if user.is_authenticated and user.is_admin_user %}
-                            <a href="{% url 'editar_projeto' projeto.id %}" class="link-detalhes">Editar →</a>
-                            {% endif %}
+                            <span class="data">Criado em {{ projeto.criado_em|date:"d/m/Y" }}</span>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <span class="data">por: {{ projeto.usuario.nome }}</span>
+                            </div>
                         </div>
-
-                        {% if user.is_authenticated and user.is_admin_user %}
-                        <div class="acoes-admin-projeto"
-                            style="display: flex; gap: 8px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed #475569;">
-                            <form method="POST" action="{% url 'excluir_projeto' projeto.id %}" style="flex: 1;"
-                                onsubmit="return confirm('Remover o projeto &quot;{{ projeto.nome }}&quot;?');">
-                                {% csrf_token %}
-                                <button type="submit" class="btn-admin-remover-proj" style="width: 100%;">
-                                    Remover Projeto
-                                </button>
-                            </form>
-                        </div>
-                        {% endif %}
                     </article>
                     {% empty %}
                     <p style="color: #94a3b8;">Nenhum projeto público encontrado.</p>

@@ -46,6 +46,22 @@ body {
   z-index: 2;
 }
 
+.btn-admin {
+  display: inline-block;
+  margin-right: auto;
+  margin-left: 0;
+}
+
+.container-admin {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 100%;
+  padding-left: 25px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
 .cabecalho-home {
   display: flex;
   justify-content: space-between;
@@ -84,6 +100,32 @@ body {
   align-items: stretch;
   gap: 32px;
   width: 100%;
+}
+
+.secao-projetos {
+    margin-bottom: 24px;
+}
+
+.titulo-secao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.titulo-secao h3 {
+    font-size: 1.25rem;
+    color: #f1f5f9;
+}
+
+.contador-badge {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
 }
 
 /* === CONTROLE DE VISIBILIDADE POR PERFIL === */

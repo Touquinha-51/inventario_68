@@ -17,13 +17,19 @@
 
     <div class="container">
         <div class="login-quadrado">
-            <h1 class="titulo-pag">Criar Projeto</h1>
+            <h1 class="titulo-pag">
+                {% if editar %}
+                Editar Projeto
+                {% else %}
+                Criar Projeto
+                {% endif %}
+            </h1>
 
             <div id="erros" class="alerta" role="alert" hidden></div>
 
             <br>
 
-            <form id="form-criar-projeto" method="POST" action="{% if editar %}{% url 'editar_projeto' %}{% else %}{% url 'criar_projeto' %}{% endif %}" enctype="multipart/form-data">
+            <form id="form-criar-projeto" method="POST" action="{% if editar %}{% url 'editar_projeto' request.resolver_match.kwargs.id_projeto %}{% else %}{% url 'criar_projeto' %}{% endif %}" enctype="multipart/form-data">
                 {% csrf_token %}
 
 
@@ -38,7 +44,11 @@
                             <input type="file" name="imagem" accept="image/jpeg,image/png,image/webp">
                             <span class="slot-icone">+</span>
                             <span class="slot-texto">Capa</span>
+                            {% if editar and projeto.imagem %}
+                            <img class="slot-preview" src="{{ projeto.imagem.url }}" alt="Imagem atual do projeto">
+                            {% else %}
                             <img class="slot-preview" alt="" hidden>
+                            {% endif %}
                             <button type="button" class="slot-remover" aria-label="Remover imagem" hidden>×</button>
                         </label>
                     </div>
@@ -48,27 +58,22 @@
                 <!-- Título -->
                 <section class="secao">
                     <h2 class="secao-titulo"><span class="secao-num">2</span>Nome do projeto</h2>
-                    <input class="campo" id="nome" type="text" name="nome"
-                        placeholder="Ex.: Sensor de temperatura com Arduino" required>
+                    <input class="campo" id="nome" type="text" name="titulo"
+                        placeholder="Ex.: Sensor de temperatura com Arduino" required
+                        value="{{ form.titulo.value|default:'' }}">
                 </section>
 
                 <!-- Descrição -->
                 <section class="secao">
                     <h2 class="secao-titulo"><span class="secao-num">3</span>Descrição do Projeto</h2>
-                    <textarea class="campo" id="descricao" name="descricao" placeholder="Descrição... (Máximo 200 caracteres)" maxlength="200"></textarea>
+                    <textarea class="campo" id="descricao" name="descricao" placeholder="Descrição... (Máximo 200 caracteres)" maxlength="200">
+                        {{ form.descricao.value|default:'' }}
+                    </textarea>
                 </section>
 
                 <!-- Componentes -->
                 <section class="secao">
                     <h2 class="secao-titulo"><span class="secao-num">4</span> Componentes e quantidades</h2>
-
-                    {% if editar %}
-                        {% for relacao in itens_projeto %}
-                            <p>{{ relacao.item.nome }}</p>
-                            <input type="number" name="quantidade" value="{{ relacao.quantidade}}">
-                            <input type="hidden" name="id_item" value="{{ relacao.item.id }}">
-                            {% endfor %}
-                            {% endif %}
 
                             <p id="mensagem-componente" class="mensagem-componente" hidden>Esse componente já foi selecionado!</p>
 
@@ -77,8 +82,32 @@
                                 <span class="componente-texto">   Quantidade</span>
                                 <span class="componente-texto"></span>
                             </div>
-                            <div class="componentes" id="componentes"></div>
-                            
+                            <div class="componentes" id="componentes">
+                                {% if editar %}
+                                {% for relacao in itens_projeto %}
+                                    <div class="componente">
+                                        <div class="ac">
+                                            <input class="campo" type="text"
+                                                value="{{ relacao.item.nome }}"
+                                                readonly>
+
+                                            <input type="hidden" name="id_item"
+                                                value="{{ relacao.item.id }}">
+                                        </div>
+
+                                        <input class="campo campo--qtd"
+                                            type="number"
+                                            name="quantidade"
+                                            min="1"
+                                            value="{{ relacao.quantidade }}"
+                                            aria-label="Quantidade">
+
+                                        <button type="button" class="botao-icone"
+                                            data-remover aria-label="Remover componente">×</button>
+                                    </div>
+                                {% endfor %}
+                                {% endif %}
+                            </div>
                             
                     <button type="button" id="add-componente" class="botao botao--secundario">+ Adicionar
                         componente</button>

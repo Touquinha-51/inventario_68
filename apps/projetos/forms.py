@@ -9,7 +9,7 @@ class CriarProjeto(forms.ModelForm):
     class Meta:
         model = Projeto
         fields = [
-            "nome",
+            "titulo",
             "descricao",
             "imagem",
         ]

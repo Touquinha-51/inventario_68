@@ -85,6 +85,8 @@ def editar_projeto(request, id_projeto):
         if request.method =="POST":
             form = CriarProjeto(request.POST, request.FILES, instance=projeto)
             if form.is_valid():
+                projeto = form.save(commit=False)
+
                 item_ids = request.POST.getlist("id_item")
                 quantidades = request.POST.getlist("quantidade")
 
@@ -119,9 +121,15 @@ def editar_projeto(request, id_projeto):
 
                     itens_selecionados.append((item, quantidade))
 
+                print("Imagem antes de salvar:", projeto.imagem)
+                print("Arquivo recebido:", request.FILES.get("imagem"))
+
                 with transaction.atomic():
 
                     projeto.save()
+
+                    print("Imagem depois de salvar:", projeto.imagem)
+                    print("URL da imagem:", projeto.imagem.url if projeto.imagem else "Sem imagem")
 
                     ProjetoItem.objects.filter(projeto=projeto).delete()
 
