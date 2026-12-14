@@ -21,11 +21,11 @@
                 <aside>
                     <search class="busca-container">
                         <form id="form-busca">
-                            <label for="campo-busca">Pesquisar</label>
+                            <label for="campo-busca" class="titulo-pesq-e-comp">Pesquisar</label>
                             <div class="linha-input">
                                 <input type="search" id="campo-busca" placeholder="Digite o nome do componente"
                                     autocomplete="off">
-                                <button type="submit">Ir</button>
+                                <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
                             </div>
                         </form>
 
@@ -43,7 +43,7 @@
 
         <main class="area-componentes">
             <div class="topo-inventario">
-                <h2>Componentes</h2>
+                <h2 class="titulo-pesq-e-comp">Componentes</h2>
                 {% if user.is_authenticated and user.is_admin_user %}
                 <button type="button" id="btn-abrir-modal-comp" class="btn-admin-add">
                     + Adicionar Componente

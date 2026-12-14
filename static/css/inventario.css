@@ -1,5 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
 
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+
 body {
   margin: 0%;
 }
@@ -96,10 +107,24 @@ body {
   display: flex;
   gap: 8px;
   width: 100%;
+  min-width: 0;
 }
 
 .linha-input input[type="search"] {
   flex: 1;
+  min-width: 0;
+  width: 0;
+  box-sizing: border-box;
+  padding: 8px 6px;
+}
+
+.linha-input button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+}
+
+.titulo-pesq-e-comp {
+  font-family: Archivo Black, sans-serif;
 }
 
 /* Lista suspensa de sugestões e histórico */
@@ -175,10 +200,13 @@ body {
 .area-componentes {
   flex: 1;
   color: #f8fafc;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 .area-componentes h2 {
   margin-bottom: 16px;
+  margin-left: 16px;
   font-size: 1.4rem;
 }
 

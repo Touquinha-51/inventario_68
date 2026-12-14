@@ -3,7 +3,7 @@
 
 .navbar {
   background-color: #102350;
-  border-bottom-left-radius: 15px;
+  border-radius: 0 0 15px 15px !important;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -26,6 +26,8 @@
   justify-content: center;
   gap: 20px;
   list-style: none;
+  margin-left: auto;
+  margin-right: 20px;
 }
 
 .links-nav li a {
@@ -46,7 +48,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  min-width: 100px;
+  min-width: auto;
 }
 
 .usuario-botao {
@@ -68,4 +70,10 @@
 
 .btn-login-nav:hover {
   background-color: #1d4ed8;
+}
+
+.botao-criar-proj {
+  font-weight: bold;
+  height: 35px;
+  width: 100%;
 }

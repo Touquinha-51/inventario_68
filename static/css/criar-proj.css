@@ -9,7 +9,7 @@
 body {
     margin: 0;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--fundo-pagina);
+    background: #0e0d1b;
     color: var(--texto);
 }
 
