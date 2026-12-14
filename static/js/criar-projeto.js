@@ -426,7 +426,6 @@
       const botao = evento.target.closest("[data-remover]");
       if (!botao) return;
       botao.closest(".componente").remove();
-      if (lista.children.length === 0) adicionarLinha(); // sempre ao menos 1
     });
 
     // Enter na quantidade (ou em nome sem sugestão marcada) cria nova linha.
