@@ -26,6 +26,13 @@
     font-size: 0.8rem;
 }
 
+.card-projeto img {
+    width: 200px;
+    height: 200px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
 .badge-autor {
     background-color: rgba(59, 130, 246, 0.18);
     color: #60a5fa;
