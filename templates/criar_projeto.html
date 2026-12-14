@@ -49,7 +49,7 @@
                 <section class="secao">
                     <h2 class="secao-titulo"><span class="secao-num">2</span>Nome do projeto</h2>
                     <input class="campo" id="nome" type="text" name="nome"
-                        placeholder="Ex.: Sensor de temperatura com Arduino">
+                        placeholder="Ex.: Sensor de temperatura com Arduino" required>
                 </section>
 
                 <!-- Descrição -->
@@ -67,16 +67,19 @@
                             <p>{{ relacao.item.nome }}</p>
                             <input type="number" name="quantidade" value="{{ relacao.quantidade}}">
                             <input type="hidden" name="id_item" value="{{ relacao.item.id }}">
-                        {% endfor %}
-                    {% endif %}
+                            {% endfor %}
+                            {% endif %}
 
-                    <div class="componentes-cabecalho">
-                        <span class="componente-texto">Componente</span>
-                        <span class="componente-texto">   Quantidade</span>
-                        <span class="componente-texto"></span>
-                    </div>
-                    <div class="componentes" id="componentes"></div>
+                            <p id="mensagem-componente" class="mensagem-componente" hidden>Esse componente já foi selecionado!</p>
 
+                            <div class="componentes-cabecalho">
+                                <span class="componente-texto">Componente</span>
+                                <span class="componente-texto">   Quantidade</span>
+                                <span class="componente-texto"></span>
+                            </div>
+                            <div class="componentes" id="componentes"></div>
+                            
+                            
                     <button type="button" id="add-componente" class="botao botao--secundario">+ Adicionar
                         componente</button>
                 </section>

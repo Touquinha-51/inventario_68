@@ -16,9 +16,6 @@ def inventario(request):
 def buscar_item(request):
     termo = request.GET.get("q", "").strip()
 
-    if not termo:
-        return JsonResponse({"resultados": []})
-
     itens = Item.objects.annotate(
         quantidade_em_uso=Coalesce(
             Sum("projetoitem__quantidade"),

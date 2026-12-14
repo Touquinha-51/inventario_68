@@ -74,7 +74,7 @@
     lista.hidden = true;
     lista.setAttribute("role", "listbox");
     caixa.appendChild(lista);
-
+    
     input.setAttribute("role", "combobox");
     input.setAttribute("aria-autocomplete", "list");
     input.setAttribute("aria-controls", lista.id);
@@ -294,7 +294,19 @@
     const lista = document.getElementById("componentes");
     const molde = document.getElementById("tpl-componente");
     const botaoAdicionar = document.getElementById("add-componente");
+    const mensagemComponente = document.getElementById("mensagem-componente");
 
+    function mostrarMensagemComponente(texto) {
+        mensagemComponente.textContent = texto;
+        mensagemComponente.hidden = false;
+    
+        clearTimeout(mensagemComponente.timer);
+    
+        mensagemComponente.timer = setTimeout(() => {
+            mensagemComponente.hidden = true;
+        }, 5000);
+    }
+    
     /* --- FONTE DE DADOS ---------------------------------------------
      * Versão Django: troque o corpo por um fetch para
      * `/projetos/componentes/buscar/?q=...` que devolva
@@ -302,8 +314,6 @@
      * a opção "novo" continua igual.
      * ----------------------------------------------------------------- */
     async function buscarComponentes(termo) {
-      if (!termo.trim()) return [];
-
       const resposta = await fetch(
           `${URL_BUSCAR_ITEM}?q=${encodeURIComponent(termo)}`
       );
@@ -349,6 +359,28 @@
     }
 
     function adicionarLinha() {
+      function componenteJaAdicionado(idAtual, linhaAtual) {
+        if (!idAtual) return false;
+
+        const linhas = lista.querySelectorAll(".componente");
+
+        for (const linha of linhas) {
+            if (linha === linhaAtual) continue;
+
+            const campoId = linha.querySelector('[name="id_item"]');
+
+            if (!campoId) continue;
+
+            console.log("Comparando:", campoId.value, "com", idAtual);
+
+            if (String(campoId.value) === String(idAtual)) {
+            return true;
+            }
+        }
+
+        return false;
+    }
+
       const linha = molde.content.firstElementChild.cloneNode(true);
       lista.appendChild(linha);
 
@@ -366,6 +398,16 @@
         buscar: buscarComponentes,
         renderItem: renderComponente,
         aoEscolher: (item) => {
+          if (!item.novo && componenteJaAdicionado(item.id, linha)) {
+            mostrarMensagemComponente("Esse componente já foi adicionado à lista!");
+
+            campoNome.value = "";
+            campoId.value = "";
+            campoNome.focus();
+
+            return;
+          }
+
           campoNome.value = item.nome;
           campoId.value = item.novo ? "" : item.id;
           campoQtd.focus();
@@ -429,7 +471,7 @@
         const nomeComp = campoNome.value.trim();
         const qtd = Number(campoQtd.value);
 
-        if (!nomeComp && !campoId.value && !campoQtd.value) return;
+        if (!nomeComp && !campoId.value) return;
 
         if (!nomeComp) {
           erros.push(`Componente ${i + 1}: informe o nome.`);
@@ -452,9 +494,9 @@
         componentesValidos++;
     });
 
-      if (componentesValidos === 0 && erros.length === 0) {
+      /*if (componentesValidos === 0 && erros.length === 0) {
         erros.push("Adicione pelo menos um componente.");
-      }
+      }*/
 
       if (erros.length > 0) {
         evento.preventDefault();

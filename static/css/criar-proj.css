@@ -29,10 +29,10 @@ body {
 .container::after {
     content: "";
     background-image: url("../img/caixas-fundo-login.png");
-    background-position: center;
+    background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
-    position: absolute;
+    position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
@@ -115,6 +115,20 @@ textarea {
 .campo:focus {
     outline: none;
     border-color: white;
+}
+
+.mensagem-componente {
+    color: #ffffff;
+    background: #243044;
+    border: 1px solid #fecdca;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.mensagem-componente[hidden] {
+    display: none !important;
 }
 
 /* para tirar as setinhas do input number (componentes) */
